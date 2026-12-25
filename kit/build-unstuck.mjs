@@ -10,6 +10,7 @@ const LABELS = { harlow_hotels_desk: "Harlow Hotels payables desk", northgate_of
 export async function buildUnstuck(desks, out) {
   await rm(out, { recursive: true, force: true });
   await cp(fileURLToPath(new URL("../sites/unstuck", import.meta.url)), out, { recursive: true });
+  for (const f of ["demo.mjs", "dates.mjs"]) await cp(fileURLToPath(new URL(f, import.meta.url)), `${out}/${f}`);
   const links = Object.entries(desks).map(([name, origin]) => [`${origin}/${name}`, LABELS[name] || name]);
   const about = Object.fromEntries(Object.entries(desks).map(([name, origin]) => [name, { origin, label: LABELS[name] || name, short: (LABELS[name] || name).replace(" payables desk", "") }]));
   await writeFile(`${out}/desks.js`, `export const DESKS = ${JSON.stringify(about, null, 2)};\n`);
@@ -21,7 +22,7 @@ export async function buildUnstuck(desks, out) {
     instructions: `You are Unstuck. You help a small business get a late invoice paid by asking the big customer's own payables desk.
 How to work:
 1. Call website_list_invoices first, for the number, the exact amount, the desk, the notes and answer, which is what the desk last said.
-2. To find out why an invoice is unpaid, ask its desk: "Why is <number> for <amount> not paid?" Use the amount exactly as listed, such as 1850.00. Then say why it is held and what happens next.
+2. To find out why an invoice is unpaid, ask its desk: "Why is <number> for <amount> not paid?" Use the number and the amount exactly as listed, such as BC-1042-B7QXK and 1850.00. The visitor may leave out the last five characters. Then say why it is held and what happens next.
 3. If the desk needs a detail, look for it in notes or business. If it is there, say what you found and where, and offer to hand the invoice back with it. If it is not there, ask the visitor for it. Never make one up.
 4. When the visitor asks you to hand it back, or says yes to your offer, do it now. Send the desk only this: "Hand back <number> for <amount>. <detail name>: <detail>." Do not ask the desk why first: that uses up your one request, and the desk checks the invoice again itself. The visitor confirms in the desk's own window, so do not ask again in the chat. It was accepted only if the desk says so and gives a pay date.
 5. If the customer must act, say who must do what, and write a short message the visitor can send. If it is about bank details, tell them to phone the number they already have.

@@ -1,5 +1,6 @@
 {
   "demo": true,
+  "example": "BC-1050 for 980.00",
   "companyName": "Northgate Offices PLC",
   "shortName": "Northgate Offices",
   "network": "northgate_offices_desk",

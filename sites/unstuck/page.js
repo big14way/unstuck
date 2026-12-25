@@ -1,14 +1,16 @@
 // The live demo: invoice cards that ask a customer's desk directly, the record of requests, and the tabs.
 import { DESKS } from "./desks.js";
 import { listen } from "./ledger.js";
-import { ledger } from "./state.js";
+import { splitNumber } from "./demo.mjs";
+import { copy, ledger, startOver } from "./state.js";
 
 const $ = (s) => document.querySelector(s);
 const el = (tag, text = "", className = "") => Object.assign(document.createElement(tag), { textContent: text, className });
 const money = (i) => new Intl.NumberFormat("en-GB", { style: "currency", currency: i.currency }).format(i.amount);
 const day = (d) => new Date(`${d}T12:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 const LABEL = { held: "On hold", approved: "Pay date set", paid: "Paid", not_found: "Not found", unknown: "Not sure" };
-const ui = { open: "BC-1042", permit: "", busy: "", error: "", typed: {}, prompt: null };
+const short = (i) => splitNumber(i.number).base;
+const ui = { open: ledger.invoices[0].number, permit: "", busy: "", error: "", typed: {}, prompt: null };
 
 function button(text, className, run, id) {
   const b = Object.assign(el("button", text, className), { type: "button", id: id || "" });
@@ -40,20 +42,20 @@ function details(i) {
   if (ui.permit === i.number) {
     const permit = el("div", "", "permit");
     permit.append(el("p", `This sends “${i.number}” and “${i.amount}” to ${desk.label} (${host}). Nothing else.`),
-      button(busy ? "Asking…" : "Send", "do", () => ask(i), `send-${i.number}`), button("Cancel", "do quiet", () => set({ permit: "" })));
+      button(busy ? "Asking…" : "Send", "do", () => ask(i), `send-${short(i)}`), button("Cancel", "do quiet", () => set({ permit: "" })));
     permit.querySelectorAll("button").forEach((b) => (b.disabled = busy));
     box.append(permit);
   } else if (a?.nextStep === "you_can_fix") {
-    const label = el("label", a.needsLabel), input = Object.assign(el("input"), { id: `fix-${i.number}`, maxLength: 80, autocomplete: "off", value: ui.typed[i.number] || "" });
+    const label = el("label", a.needsLabel), input = Object.assign(el("input"), { id: `fix-${short(i)}`, maxLength: 80, autocomplete: "off", value: ui.typed[i.number] || "" });
     if (i.notes && a.needs !== "taxId") input.placeholder = "Look in your notes above";
     if (a.needs === "taxId") input.placeholder = `Yours is ${ledger.business.vatNumber}`;
     label.htmlFor = input.id;
     input.addEventListener("input", () => (ui.typed[i.number] = input.value));
-    const go = button(busy ? "Waiting for their window…" : "Hand it back", "do", () => handBack(i, input), `back-${i.number}`);
+    const go = button(busy ? "Waiting for their window…" : "Hand it back", "do", () => handBack(i, input), `back-${short(i)}`);
     go.disabled = busy;
     box.append(label, input, go);
     box.append(busy && ui.prompt ? ui.prompt : el("small", `Opens ${desk.label}’s own window, where you confirm.`));
-  } else if (a?.status !== "held") box.append(button(a ? "Check again" : "Ask why it’s late", "do", () => set({ permit: i.number, focus: `send-${i.number}` }), `ask-${i.number}`));
+  } else if (a?.status !== "held") box.append(button(a ? "Check again" : "Ask why it’s late", "do", () => set({ permit: i.number, focus: `send-${short(i)}` }), `ask-${short(i)}`));
   return box;
 }
 
@@ -64,11 +66,11 @@ function draw() {
   const focused = document.activeElement?.id;
   $("#invoices").replaceChildren(...ledger.invoices.map((i) => {
     const li = el("li"), open = ui.open === i.number;
-    li.dataset.invoice = i.number;
+    li.dataset.invoice = short(i);
     li.dataset.status = i.answer?.status || "none";
-    const top = button("", "top", () => set({ open: open ? "" : i.number, permit: "", error: "" }), `inv-${i.number}`);
+    const top = button("", "top", () => set({ open: open ? "" : i.number, permit: "", error: "" }), `inv-${short(i)}`);
     top.setAttribute("aria-expanded", String(open));
-    top.append(el("b", `${i.number} · ${DESKS[i.desk].short}`), el("em", money(i)), el("small", i.work), el("span", LABEL[i.answer?.status] || "Not asked", "chip"));
+    top.append(el("b", `${short(i)} · ${DESKS[i.desk].short}`), el("em", money(i)), el("small", i.work), el("span", LABEL[i.answer?.status] || "Not asked", "chip"));
     li.append(top);
     if (open) li.append(details(i));
     return li;
@@ -124,7 +126,7 @@ async function run(i, name, args) {
     const entry = await partner(i, name);
     const result = await entry.execute(args, { requestId: crypto.randomUUID() });
     done();
-    set({ busy: "", permit: "", error: result.ok === false ? result.reason : "", focus: `inv-${i.number}` });
+    set({ busy: "", permit: "", error: result.ok === false ? result.reason : "", focus: `inv-${short(i)}` });
   } catch (error) {
     done();
     // After a lost window the card itself says "not sure", so no second message is needed.
@@ -171,6 +173,8 @@ const REASONS = [
 ];
 $("#reasons").replaceChildren(...REASONS.map((r) => { const tr = el("tr"); tr.append(...r.map((c) => el("td", c))); return tr; }));
 $("#desks").replaceChildren(...Object.values(DESKS).map((d) => { const li = el("li"); li.append(el("b", d.label), Object.assign(el("a", new URL(d.origin).host), { href: d.origin })); return li; }));
+$("#copy").textContent = copy;
+$("#again").addEventListener("click", startOver);
 draw();
 
 // The cards show even when the assistant cannot load.

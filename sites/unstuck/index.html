@@ -43,9 +43,9 @@
         <div class="bar"><i></i></div>
         <div class="row marks"><span>Sent</span><span>Late</span><span>Asked</span><span>Dated</span></div>
         <div class="foot" id="s-foot">Sent. No word back</div>
-        <div class="stamp"><b>PAY DATE</b><span>1 JAN · £1,850</span></div>
+        <div class="stamp"><b>PAY DATE</b><span><span data-pay="short">1 Jan</span> · £1,850</span></div>
       </div>
-      <div class="bubble"><p><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M9 8v9a7 7 0 0 0 14 0V8.5M18 13l5-5 5 5" /></svg>Harlow’s desk to Unstuck</p><span>On hold. The invoice has no purchase order number. If it’s fixed today, it’s paid on 1 January.</span></div>
+      <div class="bubble"><p><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M9 8v9a7 7 0 0 0 14 0V8.5M18 13l5-5 5 5" /></svg>Harlow’s desk to Unstuck</p><span>On hold. The invoice has no purchase order number. If it’s fixed today, it’s paid on <span data-pay="long">1 January</span>.</span></div>
       <div class="acct"><small>Next payment</small><b id="s-next">No date</b></div>
     </div>
   </div>
@@ -64,7 +64,7 @@
 <section class="wrap what" id="what">
   <div class="head split" data-in><div><p class="eyebrow">What Unstuck Does</p><h2>Find The Snag.<br>Get The Date.</h2></div><p class="lead">Late invoices often sit in a queue over one missing detail that nobody told you about. Unstuck asks, so you don’t have to chase.</p></div>
   <div class="bento">
-    <article class="card a" data-in><div class="ui"><div class="sheet"><p class="line"><b>BC-1042 · Harlow Hotels</b><span class="chip red">On hold</span></p><p class="line"><span>Reason</span><b>No purchase order number</b></p><p class="line"><span>Who can fix it</span><b>You</b></p><p class="line"><span>In your notes</span><b>PO-77310</b></p><p class="line end"><span>If fixed today</span><b class="big">1 Jan 2027</b><span class="mini">Hand Back</span></p></div></div><h3>A Reason, Not “It’s Being Processed”</h3><p>You get the actual reason, who has to act and the date it would be paid.</p></article>
+    <article class="card a" data-in><div class="ui"><div class="sheet"><p class="line"><b>BC-1042 · Harlow Hotels</b><span class="chip red">On hold</span></p><p class="line"><span>Reason</span><b>No purchase order number</b></p><p class="line"><span>Who can fix it</span><b>You</b></p><p class="line"><span>In your notes</span><b>PO-77310</b></p><p class="line end"><span>If fixed today</span><b class="big" data-pay="full">1 Jan 2027</b><span class="mini">Hand Back</span></p></div></div><h3>A Reason, Not “It’s Being Processed”</h3><p>You get the actual reason, who has to act and the date it would be paid.</p></article>
     <article class="card b" data-in><div class="ui bars" role="img" aria-label="Of seven hold reasons, the supplier can fix four, the customer must act on two and one needs a phone call.">
       <span style="--n:4"><i></i><i></i><i></i><i></i><b>You</b></span><span style="--n:2"><i></i><i></i><b>Them</b></span><span style="--n:1"><i></i><b>Phone</b></span></div><h3>Seven Reasons, One Next Step</h3><p>You can fix four of them yourself. For two, the customer has to act. One always needs a phone call.</p></article>
     <div class="stack"><article class="card small" data-in><span class="sq"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><div><h3>A Private Match</h3><p>The desk answers only if you know the number and the exact amount.</p></div></article><article class="card small" data-in><span class="sq"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v10M8 10l4 4 4-4M5 19h14"/></svg></span><div><h3>You Press The Button</h3><p>Nothing is handed back until you confirm it in the customer’s own window.</p></div></article><article class="card small" data-in><span class="sq"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h3l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v3a3 3 0 0 1-3 3A15 15 0 0 1 3 6a3 3 0 0 1 3-3z"/></svg></span><div><h3>No Bank Details, Ever</h3><p>Account changes happen by phone, on a number you already have.</p></div></article></div>
@@ -84,7 +84,7 @@
     <p class="cap" id="cap">Pick an invoice and ask why it’s late.</p>
     <div class="screen">
       <div class="pane two" id="p1" role="tabpanel" aria-labelledby="t1">
-        <div class="left"><h3>Bright &amp; Clean Ltd</h3><p class="mono">5 unpaid invoices · no AI key needed here</p><ul id="invoices"></ul></div>
+        <div class="left"><h3>Bright &amp; Clean Ltd</h3><p class="mono">5 unpaid invoices · no AI key needed here</p><ul id="invoices"></ul><p class="copy-note">This copy is yours alone. Its invoice numbers end in <b id="copy"></b> when they’re sent. <button type="button" id="again">Start Over</button></p></div>
         <div class="right" id="assistant"><div class="sheet2">
           <div class="chat-top"><b><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M9 8v9a7 7 0 0 0 14 0V8.5M18 13l5-5 5 5" /></svg></b><div><h3 id="assistant-heading">Ask In Your Own Words</h3><p id="assistant-status" role="status">Connecting the assistant…</p></div></div>
           <div data-ns-slot="header"></div>

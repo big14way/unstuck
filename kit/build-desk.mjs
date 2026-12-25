@@ -54,7 +54,7 @@ ${RESULT_RULES}`,
 <div><p class="eyebrow">For Our Suppliers</p>
 <h1>Waiting On An Invoice?</h1>
 <p class="lead">Ask with your invoice number and its exact amount. We’ll say why it’s held, what would fix it and when it will be paid.</p>${settings.demo ? `
-<p class="note">${esc(companyName)} is a made-up company for the Unstuck demo.</p>` : ""}</div>
+<p class="note">${esc(companyName)} is a made-up company for the Unstuck demo.${settings.example ? ` To try this desk, ask about ${esc(settings.example)}.` : ""}</p>` : ""}</div>
 <div class="need"><h2>Before You Ask</h2><ol><li>You need<b>Invoice number and exact amount</b></li><li>We pay on<b>${settings.payDay[0].toUpperCase()}${settings.payDay.slice(1)}s</b></li><li>A person can help at<b>${esc(contact)}</b></li></ol><p class="note">We never take bank details here. A wrong amount and an unknown number get the same answer.</p></div>`,
     name: `${shortName} payables desk`, does: "Ask about one invoice at a time.",
   }));

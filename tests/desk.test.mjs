@@ -3,6 +3,8 @@ import { test } from "node:test";
 import { Desk } from "../kit/desk.mjs";
 import { readInvoices, readOrders } from "../kit/import-csv.mjs";
 import { MemoryStore } from "../kit/store.mjs";
+import { DemoStore, MemoryCache } from "../kit/demo-store.mjs";
+import { isCurrent, newCopy } from "../kit/demo.mjs";
 import { fromMinor, toMinor } from "../kit/money.mjs";
 import { isDate, nextWeekday } from "../kit/dates.mjs";
 import { HOLDS } from "../kit/holds.mjs";
@@ -119,4 +121,23 @@ test("money and dates are exact", () => {
   assert.equal(isDate("2026-02-29"), false);
   assert.equal(nextWeekday("2027-01-01", "friday"), "2027-01-01");
   for (const h of Object.values(HOLDS)) assert.ok(h.says && ["supplier", "customer", "phone"].includes(h.by));
+});
+
+test("each visitor's copy is separate, recent and remembers its own corrections", async () => {
+  const read = readInvoices(CSV), now = Date.parse("2027-01-20T09:00:00Z");
+  const store = new DemoStore("t", read.invoices, readOrders(ORDERS).orders, new MemoryCache(), () => now);
+  const d = new Desk({ companyName: "Harlow Test Co", contact: "a@b.example", payDay: "friday", reviewDays: 2 }, store, () => now);
+  const a = newCopy(now, [1, 2, 3, 4]), b = newCopy(now, [5, 6, 7, 8]);
+  const mine = fix({ invoiceNumber: `INV-1-${a}` });
+  assert.equal((await d.check(mine)).dueOn, "2027-01-10");
+  const [first, retry] = await Promise.all([d.handBack(mine), d.handBack(mine)]);
+  assert.equal(first.ok, true);
+  assert.deepEqual(retry, first);
+  assert.equal((await d.check(mine)).status, "approved");
+  assert.match((await d.handBack(fix({ invoiceNumber: `INV-8-${a}`, amount: "2000", requestId: "r9" }))).reason, /enough left/, "the order was charged");
+  assert.equal((await d.check(fix({ invoiceNumber: `INV-1-${b}` }))).status, "held");
+  assert.equal((await d.check(fix())).status, "held");
+  assert.match((await d.handBack(fix())).reason, /shared/);
+  assert.equal(isCurrent(a, now), true);
+  assert.equal(isCurrent(a, now + 8 * 86400000), false);
 });

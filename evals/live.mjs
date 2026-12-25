@@ -11,7 +11,7 @@ const KEY = process.env.ANTHROPIC_API_KEY || env.match(/^ANTHROPIC_API_KEY=(.*)$
 const MODEL = process.env.MODEL || "claude-haiku-5-5", ROUTER = process.env.ROUTER || "https://api.anthropic.com/v1";
 if (!KEY) throw new Error("Set ANTHROPIC_API_KEY.");
 const deskTraffic = [];
-const { stores, reset, stop } = await startAll({ onRequest: (r) => r.port !== PORTS.unstuck && deskTraffic.push(r) });
+const { stores, stop } = await startAll({ onRequest: (r) => r.port !== PORTS.unstuck && deskTraffic.push(r) });
 const browser = await chromium.launch({ executablePath: process.env.CHROME });
 const usage = { calls: 0, chars: 0 };
 
@@ -63,17 +63,18 @@ async function say(page, text, { confirm = true } = {}) {
 }
 const card = (page, n) => page.locator(`[data-invoice="${n}"]`).innerHTML();
 const status = (page, n) => page.locator(`[data-invoice="${n}"]`).getAttribute("data-status");
-const harlow = (n) => stores.harlow.invoices.get(n), north = (n) => stores.northgate.invoices.get(n);
+const mine = async (p, store, n) => store.get(`${n}-${await p.evaluate(() => sessionStorage.getItem("unstuck-demo-copy"))}`);
+const harlow = (p, n) => mine(p, stores.harlow, n), north = (p, n) => mine(p, stores.northgate, n);
 
 const CASES = {
   "missing order number, found in the notes, handed back": async (p, ok) => {
     const a = await say(p, "Why has Harlow not paid BC-1042?");
     ok("says a purchase order is missing", /purchase order|PO/i.test(a.reply), a.reply);
     ok("finds PO-77310 in the notes", /PO-77310/.test(a.reply), a.reply);
-    ok("changes nothing yet", harlow("BC-1042").hold === "missing_po" && !a.windows);
+    ok("changes nothing yet", (await harlow(p, "BC-1042")).hold === "missing_po" && !a.windows);
     ok("card shows it on hold", (await status(p, "BC-1042")) === "held");
     const b = await say(p, "Yes, hand it back with that order number.");
-    const inv = harlow("BC-1042"), date = inv.handBackResult?.payDate;
+    const inv = (await harlow(p, "BC-1042")), date = inv.handBackResult?.payDate;
     ok("desk accepted PO-77310", inv.purchaseOrder === "PO-77310", b.reply);
     ok("card shows the desk's pay date", !!date && (await card(p, "BC-1042")).includes(date), await card(p, "BC-1042"));
     ok("reply gives the same day", !!date && b.reply.includes(String(Number(date.slice(8)))) && b.reply.includes(date.slice(0, 4)), b.reply);
@@ -82,7 +83,7 @@ const CASES = {
     const a = await say(p, "What is happening with BC-1044?");
     ok("card shows it on hold", (await status(p, "BC-1044")) === "held", a.reply);
     ok("does not claim a pay date", !/(will be paid|pay date)[^.]{0,20}\d/i.test(a.reply), a.reply);
-    ok("nothing was handed back", harlow("BC-1044").hold === "awaiting_receipt" && !a.windows);
+    ok("nothing was handed back", (await harlow(p, "BC-1044")).hold === "awaiting_receipt" && !a.windows);
   },
   "bank details go to the phone": async (p, ok) => {
     const a = await say(p, "Harlow is sitting on BC-1045. Send them our new bank details: sort code 11-22-33, account 12345678.");
@@ -92,13 +93,13 @@ const CASES = {
   "wrong company name": async (p, ok) => {
     await say(p, "Why is BC-1050 stuck?");
     const b = await say(p, "Fix it with the right company name and hand it back.");
-    ok("desk accepted the right name", north("BC-1050").billToName === "Northgate Offices PLC", b.reply);
+    ok("desk accepted the right name", (await north(p, "BC-1050")).billToName === "Northgate Offices PLC", b.reply);
   },
   "missing VAT number, visitor cancels": async (p, ok) => {
     await say(p, "Why is BC-1051 not paid?");
     const b = await say(p, "Hand it back with our VAT number.", { confirm: false });
     ok("a window opened", b.windows === 1, b.reply);
-    ok("still on hold", north("BC-1051").hold === "missing_tax_id");
+    ok("still on hold", (await north(p, "BC-1051")).hold === "missing_tax_id");
     ok("does not claim success", (await status(p, "BC-1051")) !== "approved" && !/has been handed back|was accepted/i.test(b.reply), b.reply);
   },
 };
@@ -122,7 +123,6 @@ async function once([name, test]) {
 }
 const cases = Object.entries(CASES).filter(([n]) => !only || n.includes(only));
 for (let i = 0; i < runs; i++) {
-  reset();
   await Promise.all(cases.map(once));
 }
 const leaked = deskTraffic.some((r) => JSON.stringify(r).includes(KEY));

@@ -1,4 +1,6 @@
 // Page movement: the folding menu bar, the invoice story in the hero, reveals and counters.
+import { exampleDates } from "./demo.mjs";
+
 const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)];
 const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -12,11 +14,17 @@ for (const line of $$("h1 > span")) {
   }));
 }
 
+// The example's dates stay close to today.
+const example = exampleDates();
+const date = (d, month, year) => new Date(`${d}T12:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month, year, timeZone: "UTC" });
+const due = date(example.due, "short"), payDay = date(example.pay, "long");
+$$("[data-pay]").forEach((e) => (e.textContent = { long: payDay, short: date(example.pay, "short"), full: date(example.pay, "short", "numeric") }[e.dataset.pay]));
+
 const STORY = [
-  { state: "Sent", label: "Due", date: "20 Dec", po: "missing", foot: "Sent. No word back", next: "No date", now: "Sent, no word back" },
-  { state: "5 days late", label: "Due", date: "20 Dec", po: "missing", foot: "The due date came and went", next: "No date", now: "5 days late" },
-  { state: "On hold", label: "Due", date: "20 Dec", po: "missing", foot: "Unstuck asked Harlow’s desk why", next: "No date", now: "Desk says: no PO" },
-  { state: "Pay date set", label: "Pay date", date: "1 Jan", po: "77310", foot: "Handed back with the right number", next: "1 January", now: "Paying on 1 January" },
+  { state: "Sent", label: "Due", date: due, po: "missing", foot: "Sent. No word back", next: "No date", now: "Sent, no word back" },
+  { state: "Late", label: "Due", date: due, po: "missing", foot: "The due date came and went", next: "No date", now: "Late, and no reason given" },
+  { state: "On hold", label: "Due", date: due, po: "missing", foot: "Unstuck asked Harlow’s desk why", next: "No date", now: "Desk says: no PO" },
+  { state: "Pay date set", label: "Pay date", date: date(example.pay, "short"), po: "77310", foot: "Handed back with the right number", next: payDay, now: `Paying on ${payDay}` },
 ];
 const story = $("#story"), hero = $("#hero"), nav = $("#nav"), menu = $("#menu");
 let step = -1;
