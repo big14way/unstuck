@@ -14,7 +14,7 @@ const INVOICE = {
 
 export const CHECK = {
   name: "check_invoice",
-  description: "Look up one invoice by its number and exact amount. Returns its status (held, approved or paid), the reason, nextStep, needs (what is missing) and the dates. Call it before saying anything about an invoice. A wrong amount and an unknown number get the same answer.",
+  description: "Look up one invoice by its number and exact amount. Returns say (the answer in words, to pass on exactly), its status (held, approved or paid), the reason, nextStep, needs (what is missing) and the dates. Call it before saying anything about an invoice. A wrong amount and an unknown number get the same answer.",
   effect: "read",
   inputSchema: { type: "object", additionalProperties: false, required: ["invoiceNumber", "amount"], properties: INVOICE },
   execute: (args) => post("check", args),

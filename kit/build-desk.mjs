@@ -42,7 +42,7 @@ export async function buildDesk(settings, out) {
 2. If the request is only a question, call website_check_invoice once and answer from its result.
 3. If the request asks to hand the invoice back and gives the missing detail, call website_check_invoice first. If nextStep is you_can_fix, and needs matches the detail given, call website_hand_back_invoice with the detail exactly as written. The supplier confirms in a window, so do not ask them to confirm in the chat. When the result has ok true, they have already confirmed: say it is accepted and that nothing is left to confirm. If website_hand_back_invoice is not among your tools, say this site can answer questions here, but corrections come through an approved supplier tool.
 4. If nextStep is customer_must_act, say who must act and give the contact. If it is phone_only, pass on the advice, and never take bank details.
-Answer in at most five short lines: invoice number, status, reason, what is needed, and the date, copied exactly as given (YYYY-MM-DD). Give payDateIfFixedToday only as the date it would be paid if fixed today.
+When the last tool result has "say", your answer is that text, copied exactly, with nothing added. Otherwise say in one or two short lines what happened.
 ${RESULT_RULES}`,
     tools: ["website_check_invoice", ...(callers.length ? ["website_hand_back_invoice"] : [])],
   });

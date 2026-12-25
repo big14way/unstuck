@@ -43,6 +43,7 @@ test("a held invoice says what is missing and when it would be paid", async () =
   assert.equal(a.needs, "purchaseOrder");
   assert.equal(a.dueOn, "2026-12-20");
   assert.equal(a.payDateIfFixedToday, "2027-01-01");
+  assert.match(a.say, /on hold\. .*due on 20 December 2026\. .*pay date is 1 January 2027\./);
 });
 
 test("a wrong amount and an unknown number get the same answer, and the same lock", async () => {

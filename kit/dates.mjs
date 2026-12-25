@@ -8,6 +8,9 @@ export function isDate(text) {
   return Number.isFinite(time) && new Date(time).toISOString().slice(0, 10) === text;
 }
 
+/** "2027-01-01" as "1 January 2027". */
+export const inWords = (date) => new Date(Date.parse(date)).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+
 export function addDays(date, days) {
   return new Date(Date.parse(date) + days * DAY).toISOString().slice(0, 10);
 }

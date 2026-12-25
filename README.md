@@ -29,7 +29,7 @@ The three companies are made up and no money moves. The websites, the requests b
 
 | Criterion | Where to look |
 |---|---|
-| Technological implementation | Three separate sites ask each other over the challenge's action bridge: a consent card before each request, and a write that only listed sites can start and the visitor confirms in the customer's own window. [Stage 1 check and tests](#checks), [desk rules](kit/desk.mjs) |
+| Technological implementation | Three separate sites ask each other over the challenge's action bridge: a consent card before each request, and and a correction that the visitor confirms in the customer's own window. Unstuck's own network has two agents: one runs the case, one writes the message when only the customer can act. [Stage 1 check and tests](#checks), [desk rules](kit/desk.mjs) |
 | Design | [The live demo](https://unstuckhq.vercel.app/#try): the whole job works from the invoice cards without an AI key, and one button runs the agents without a key. With a key, the chat does the same job in your own words |
 | Potential impact | A small firm gets a reason and a pay date instead of silence. The payables desk is a tool anyone can use: [put a desk on your site](#put-a-desk-on-your-site) from two spreadsheets |
 | Quality of the idea | The reason an invoice is stuck is on the customer's side, so the customer's website answers. It answers only someone who knows the number and exact amount, and it helps the customer too: fewer calls to its payables team |
@@ -60,7 +60,8 @@ sequenceDiagram
 - **Agents run in the browser.** Each site publishes its agent network as JSON and runs it with the challenge's own runtime.
 - **You approve each request.** A card shows what will be sent before it leaves the page. The "What Was Sent" tab keeps the record.
 - **Any agent can ask a desk.** `check_invoice` is open to every site, but it answers only for the right number and exact amount.
-- **Only approved sites can hand back.** A desk lists them by exact address, and the supplier still confirms in the desk's own window.
+- **Other websites can't hand back unless the desk lists them.** The bridge checks the exact address, the supplier confirms in the desk's own window, and the desk's server takes corrections only from its own page. A program that isn't a browser can still send one, but only with the invoice number, the exact amount and the right missing detail.
+- **A second agent writes the message.** When only the customer can clear a hold, the main agent passes the facts to `message_writer`, which drafts the note to send. Ask the chat about BC-1044 to see it.
 
 ### How it meets the challenge's requirements
 
@@ -76,7 +77,7 @@ sequenceDiagram
 
 ## What decides, and what doesn't
 
-Plain code in the desk picks the hold reason, checks the correction and works out the pay date ([desk.mjs](kit/desk.mjs)). The AI model reads your question, finds the missing detail in your notes and explains the answer. The date on each card is copied from the desk by code, so a model can't change it.
+Plain code in the desk picks the hold reason, checks the correction and works out the pay date ([desk.mjs](kit/desk.mjs)). The AI model reads your question, finds the missing detail in your notes and explains the answer. The desk's code also writes its answer as a full sentence with the date in words, so the desk's agent has nothing to retype. The date on each card is copied from the desk by code, so a model can't change it.
 
 | Hold reason | Who acts |
 |---|---|
@@ -98,8 +99,8 @@ Protections, each covered by a test:
 
 | Check | Result (25 December 2026) |
 |---|---|
-| Real conversations with Claude Haiku 5.5, all three sites running on one computer | 45 of 45 did the right thing (163 checks) |
-| Rules, stores and page logic: `npm test` | 19 of 19 |
+| Real conversations with Claude Haiku 5.5, all three sites running on one computer | 45 of 45 did the right thing, 244 checks ([every conversation](evals/results/claude-haiku-5-5.json)) |
+| Rules, stores and page logic: `npm test` | 20 of 20 |
 | The challenge's Stage 1 check on the three public addresses | Passes on all three. Its optional real-model request was not run |
 
 The conversations cover five cases: a missing order number, a wrong company name, a cancelled hand-back, a hold only the customer can clear, and a visitor who pastes bank details. The test looks at what the desk stored and what was sent, and at key facts in the reply. Only this one model has been tested.
@@ -136,7 +137,7 @@ The name before `=` is the `network` in your `desk.json`. Put your own invoices 
 
 ```sh
 npm test                 # no install needed
-node kit/local.mjs       # Unstuck on http://127.0.0.1:8180, desks on ports 8181 and 8183
+node kit/local.mjs       # Unstuck on http://127.0.0.1:8180, desks on http://localhost:8181 and :8183
 ```
 
 The real-model test needs Playwright and an Anthropic key: `ANTHROPIC_API_KEY=... node evals/live.mjs 9`.

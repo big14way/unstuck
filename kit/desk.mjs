@@ -1,6 +1,6 @@
 // A payables desk: answers one question about one invoice, and takes one correction.
 // Plain code decides every reason, amount and date. No model runs here.
-import { addDays, nextWeekday } from "./dates.mjs";
+import { addDays, inWords, nextWeekday } from "./dates.mjs";
 import { FIELDS, HOLDS } from "./holds.mjs";
 import { fromMinor, toMinor } from "./money.mjs";
 
@@ -32,7 +32,9 @@ export class Desk {
   /** Why is this invoice not paid? */
   async check({ invoiceNumber, amount }) {
     const { answer, invoice } = await this.find(invoiceNumber, amount);
-    return answer || this.describe(invoice);
+    if (answer) return { ...answer, say: answer.reason };
+    const facts = this.describe(invoice);
+    return { ...facts, say: this.sentence(facts) };
   }
 
   /** Find an invoice by number and exact amount, counting wrong guesses. */
@@ -56,6 +58,19 @@ export class Desk {
   payDate(invoice, approvedOn) {
     const due = addDays(invoice.receivedOn, invoice.termsDays);
     return nextWeekday(due > approvedOn ? due : approvedOn, this.settings.payDay);
+  }
+
+  /** The whole answer in words, so that no model has to retype an amount or a date. */
+  sentence(a) {
+    const start = `Invoice ${a.invoiceNumber} for ${a.amount}`;
+    if (a.status === "paid") return `${start} was paid on ${inWords(a.paidOn)}.`;
+    if (a.status === "approved") return `${start} is approved. The pay date is ${inWords(a.payDate)}.${a.reference ? ` Reference: ${a.reference}.` : ""}`;
+    const next = {
+      you_can_fix: () => `It needs: ${a.needsLabel}. If it is fixed today, the pay date is ${inWords(a.payDateIfFixedToday)}.`,
+      customer_must_act: () => `Someone here has to act: ${a.whoMustAct}. Contact: ${a.contact}.`,
+      phone_only: () => a.advice,
+    }[a.nextStep]();
+    return `${start} is on hold. ${a.reason} It was due on ${inWords(a.dueOn)}. ${next}`;
   }
 
   describe(invoice) {
@@ -108,7 +123,7 @@ export class Desk {
       const result = {
         ok: true, reference, invoiceNumber: invoice.number, amount: fromMinor(invoice.amountMinor, invoice.currency),
         fixed: rule.label, payDate: this.payDate(invoice, approvedOn),
-        done: "The supplier has already confirmed this in the window. Nothing is left to confirm.",
+        say: `Accepted: invoice ${invoice.number} now has the ${rule.label.toLowerCase()} "${text}". The pay date is ${inWords(this.payDate(invoice, approvedOn))}. Reference: ${reference}. The supplier has already confirmed this, so nothing is left to confirm.`,
       };
       return { result, invoice: { ...invoice, hold: "", [field]: text, approvedOn, reference, requestId, handBackResult: result } };
     });

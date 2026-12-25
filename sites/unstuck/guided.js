@@ -2,7 +2,6 @@
 // AI key. Only the model is replaced, by the fixed steps in next(). They read the same tool
 // results a model would, so every number and date still comes from the page and the desk.
 const FIELD = { purchaseOrder: "Purchase order number", taxId: "Tax or VAT number", billToName: "Company name on the invoice" };
-const day = (d) => new Date(`${d}T12:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 const parse = (text) => { try { const v = JSON.parse(text); return v?.result ?? v; } catch { return null; } };
 
 /** One step in place of the model: {tool, args} or {text}. */
@@ -34,13 +33,12 @@ function deskStep(asked, results, names) {
   if (!results.length) return { tool: "website_check_invoice", args };
   const seen = parse(results[0]), value = /: ([^:]+)\.$/.exec(asked)?.[1];
   if (!seen?.found) return { text: seen?.reason || "The desk could not check that invoice." };
-  if (seen.status === "approved") return { text: `Invoice ${number} is approved. Pay date: ${day(seen.payDate)}.` };
   if (/^Hand back/.test(asked) && seen.nextStep === "you_can_fix" && names.includes("website_hand_back_invoice")) {
     if (results.length === 1) return { tool: "website_hand_back_invoice", args: { ...args, field: seen.needs, value } };
     const done = parse(results[1]);
-    return { text: done?.ok ? `Invoice ${number} is accepted with ${value}. Pay date: ${day(done.payDate)}. Reference: ${done.reference}.` : `Not accepted. ${done?.reason || "Check the invoice again."}` };
+    return { text: done?.ok ? done.say : `Not accepted. ${done?.reason || "Check the invoice again."}` };
   }
-  return { text: `Invoice ${number} is on hold. ${seen.reason}${seen.payDateIfFixedToday ? ` If it is fixed today, the pay date is ${day(seen.payDateIfFixedToday)}.` : ""}` };
+  return { text: seen.say };
 }
 
 /** Answer in the format the runtime expects from an AI provider. */

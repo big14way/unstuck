@@ -2,7 +2,7 @@
 import { readFile } from "node:fs/promises";
 import http from "node:http";
 import path from "node:path";
-import { answer } from "./api.mjs";
+import { answer, fromOwnPage } from "./api.mjs";
 
 const TYPES = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".mjs": "text/javascript", ".json": "application/json", ".css": "text/css", ".svg": "image/svg+xml", ".woff2": "font/woff2" };
 
@@ -14,7 +14,7 @@ export function serve(dir, port, { desk = null, host = "127.0.0.1", onRequest = 
     if (req.method === "POST") for await (const part of req) if ((text += part).length > 4000) break;
     onRequest({ port, path: url.pathname, headers: req.headers, text });
     if (desk && req.method === "POST" && url.pathname.startsWith("/api/")) {
-      const { status, body } = await answer(desk, url.pathname.slice(5), text);
+      const { status, body } = await answer(desk, url.pathname.slice(5), text, fromOwnPage(req.headers.origin, req.headers["x-forwarded-host"] || req.headers.host));
       res.writeHead(status, { "Content-Type": "application/json", "Cache-Control": "no-store" });
       return res.end(JSON.stringify(body));
     }

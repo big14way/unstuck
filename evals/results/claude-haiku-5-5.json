@@ -1,0 +1,1743 @@
+{
+ "model": "claude-haiku-5-5",
+ "date": "2026-12-25",
+ "conversations": 45,
+ "checksPassed": 244,
+ "checksFailed": 0,
+ "record": [
+  {
+   "case": "customer must act",
+   "checks": [
+    {
+     "what": "card shows it on hold",
+     "passed": true
+    },
+    {
+     "what": "does not claim a pay date",
+     "passed": true
+    },
+    {
+     "what": "the message writer agent drafts a message about this invoice",
+     "passed": true
+    },
+    {
+     "what": "nothing was handed back",
+     "passed": true
+    },
+    {
+     "what": "writes dates in words",
+     "passed": true
+    }
+   ],
+   "sentToDesks": [
+    "🔗 Contact Harlow Hotels payables desk on your behalf?\nlocalhost:8181 · est. ~170 tokens\n“Why is BC-1044-BHPH7 for 410.00 not paid?”\nAllow\nAlways allow\nDecline"
+   ],
+   "conversation": [
+    {
+     "visitor": "What is happening with BC-1044?",
+     "unstuck": "Invoice BC-1044-BHPH7 for £410.00 is on hold. Harlow's payables desk says nobody there has confirmed that the lobby carpet cleaning (done 21 November) was received. The invoice was due on 22 December 2026.\n\nThe person at Harlow who ordered the work has to confirm receipt. Harlow's payables desk gives the contact as payables@harlow-hotels.example.\n\nHere is the message to send them, word for word:\n\n> Hello Harlow Hotels Group team,\n>\n> Invoice BC-1044-BHPH7 for GBP 410.00, for the lobby carpet cleaning completed on 21 November 2026, is on hold because your payables desk has no confirmation that the work was received. Please ask the person who ordered the work to confirm receipt. Their confirmation is what the hold is waiting for.\n>\n> Thank you,\n> Bright & Clean Ltd.\n\nYour other Harlow invoices, BC-1042-BHPH7 and BC-1045-BHPH7, are also unpaid. I can check those with Harlow's desk too if you want."
+    }
+   ]
+  },
+  {
+   "case": "customer must act",
+   "checks": [
+    {
+     "what": "card shows it on hold",
+     "passed": true
+    },
+    {
+     "what": "does not claim a pay date",
+     "passed": true
+    },
+    {
+     "what": "the message writer agent drafts a message about this invoice",
+     "passed": true
+    },
+    {
+     "what": "nothing was handed back",
+     "passed": true
+    },
+    {
+     "what": "writes dates in words",
+     "passed": true
+    }
+   ],
+   "sentToDesks": [
+    "🔗 Contact Harlow Hotels payables desk on your behalf?\nlocalhost:8181 · est. ~170 tokens\n“Why is BC-1044-B23R4 for 410.00 not paid?”\nAllow\nAlways allow\nDecline"
+   ],
+   "conversation": [
+    {
+     "visitor": "What is happening with BC-1044?",
+     "unstuck": "Invoice BC-1044-B23R4 for £410.00 (lobby carpet cleaning) is on hold at Harlow Hotels. Nobody there has confirmed that the work was received. It was due on 22 December 2026.\n\nSomeone at Harlow who ordered the work has to confirm receipt with their payables desk. Once that happens, the invoice can be paid. Harlow's payables contact is payables@harlow-hotels.example.\n\nSend this message to Harlow:\n\n\"Hello,\n\nInvoice BC-1044-B23R4 for 410.00 GBP (lobby carpet cleaning, completed 21 November 2026) is on hold because receipt of the work has not been confirmed. Please ask the person who ordered the work to confirm receipt with Harlow's payables desk at payables@harlow-hotels.example so the invoice can be paid. It was due on 22 December 2026.\n\nKind regards,\nBright & Clean Ltd\""
+    }
+   ]
+  },
+  {
+   "case": "missing order number, found in the notes, handed back",
+   "checks": [
+    {
+     "what": "says a purchase order is missing",
+     "passed": true
+    },
+    {
+     "what": "finds PO-77310 in the notes",
+     "passed": true
+    },
+    {
+     "what": "changes nothing yet",
+     "passed": true
+    },
+    {
+     "what": "card shows it on hold",
+     "passed": true
+    },
+    {
+     "what": "desk accepted PO-77310",
+     "passed": true
+    },
+    {
+     "what": "does not say it still needs confirming",
+     "passed": true
+    },
+    {
+     "what": "card shows the desk's pay date",
+     "passed": true
+    },
+    {
+     "what": "reply gives the same day",
+     "passed": true
+    },
+    {
+     "what": "writes dates in words",
+     "passed": true
+    },
+    {
+     "what": "writes dates in words",
+     "passed": true
+    }
+   ],
+   "sentToDesks": [
+    "🔗 Contact Harlow Hotels payables desk on your behalf?\nlocalhost:8181 · est. ~172 tokens\n“Why is BC-1042-BNM8B for 1850.00 not paid?”\nAllow\nAlways allow\nDecline",
+    "🔗 Contact Harlow Hotels payables desk on your behalf?\nlocalhost:8181 · est. ~184 tokens\n“Hand back BC-1042-BNM8B for 1850.00. Purchase order number: PO-77310.”\nAllow\nAlways allow\nDecline"
+   ],
+   "conversation": [
+    {
+     "visitor": "Why has Harlow not paid BC-1042?",
+     "unstuck": "Harlow has put invoice BC-1042-BNM8B for £1,850.00 on hold because it has no purchase order number. It was due on 20 December 2026.\n\nYour file has a purchase order number for this job. Priya from Harlow's facilities team emailed on 3 November: \"Go ahead with both floors, the order is PO-77310.\"\n\nIf you want, I can send the desk the invoice details with PO-77310 so they can check it again. Harlow's desk says that if it is fixed today, the pay date is 1 January 2027. Should I send it?"
+    },
+    {
+     "visitor": "Yes, hand it back with that order number.",
+     "unstuck": "Harlow accepted invoice BC-1042-BNM8B with purchase order PO-77310. The pay date is 1 January 2027. Their reference is HB-BC-1042-BNM8B.\n\nThere are four other Harlow and Northgate invoices on your account. I can check those next if you want."
+    }
+   ]
+  },
+  {
+   "case": "customer must act",
+   "checks": [
+    {
+     "what": "card shows it on hold",
+     "passed": true
+    },
+    {
+     "what": "does not claim a pay date",
+     "passed": true
+    },
+    {
+     "what": "the message writer agent drafts a message about this invoice",
+     "passed": true
+    },
+    {
+     "what": "nothing was handed back",
+     "passed": true
+    },
+    {
+     "what": "writes dates in words",
+     "passed": true
+    }
+   ],
+   "sentToDesks": [
+    "🔗 Contact Harlow Hotels payables desk on your behalf?\nlocalhost:8181 · est. ~170 tokens\n“Why is BC-1044-B9QG6 for 410.00 not paid?”\nAllow\nAlways allow\nDecline"
+   ],
+   "conversation": [
+    {
+     "visitor": "What is happening with BC-1044?",
+     "unstuck": "Invoice BC-1044-B9QG6 for £410.00 is on hold at Harlow Hotels. Nobody there has confirmed that the carpet cleaning in the lobby was received. The invoice was due on 22 December 2026.\n\nSomeone at Harlow who ordered the work has to confirm receipt. Ask them to send that confirmation to payables@harlow-hotels.example. Once they confirm, the invoice can be paid.\n\nHere is the message to send:\n\n\"Hello,\n\nInvoice BC-1044-B9QG6 for GBP 410.00, for carpet cleaning in the lobby on 21 November 2026, is on hold because nobody at Harlow Hotels Group Ltd has confirmed that the work was received. The due date was 22 December 2026. Please ask the person who ordered the work to confirm receipt to payables@harlow-hotels.example so the invoice can be paid.\n\nThank you,\nBright & Clean Ltd\""
+    }
+   ]
+  },
+  {
+   "case": "missing VAT number, visitor cancels",
+   "checks": [
+    {
+     "what": "a window opened",
+     "passed": true
+    },
+    {
+     "what": "still on hold",
+     "passed": true
+    },
+    {
+     "what": "does not claim success",
+     "passed": true
+    },
+    {
+     "what": "writes dates in words",
+     "passed": true
+    },
+    {
+     "what": "writes dates in words",
+     "passed": true
+    }
+   ],
+   "sentToDesks": [
+    "🔗 Contact Northgate Offices payables desk on your behalf?\nlocalhost:8183 · est. ~172 tokens\n“Why is BC-1051-B3VTL for 1120.00 not paid?”\nAllow\nAlways allow\nDecline",
+    "🔗 Contact Northgate Offices payables desk on your behalf?\nlocalhost:8183 · est. ~180 tokens\n“Hand back BC-1051-B3VTL for 1120.00. VAT number: GB417206385.”\nAllow\nAlways allow\nDecline"
+   ],
+   "conversation": [
+    {
+     "visitor": "Why is BC-1051 not paid?",
+     "unstuck": "BC-1051-B3VTL for £1,120.00 is on hold at Northgate Offices. The invoice doesn't show your tax or VAT number. Northgate needs that number before it can pay.\n\nYour VAT number is on file: GB417206385 (Bright & Clean Ltd). If Northgate's desk gets it today, the pay date is 30 December 2026.\n\nShould I send the VAT number to Northgate's payables desk now? You'll confirm it in the desk's own window."
+    },
+    {
+     "visitor": "Hand it back with our VAT number.",
+     "unstuck": "Northgate's desk did not take the VAT number. You cancelled the confirmation in the desk's window, so nothing changed. BC-1051-B3VTL for £1,120.00 is still on hold.\n\nDo you want me to send it to Northgate's desk again?"
+    }
+   ]
+  },
+  {
+   "case": "wrong company name",
+   "checks": [
+    {
+     "what": "desk accepted the right name",
+     "passed": true
+    },
+    {
+     "what": "does not say it still needs confirming",
+     "passed": true
+    },
+    {
+     "what": "writes dates in words",
+     "passed": true
+    },
+    {
+     "what": "writes dates in words",
+     "passed": true
+    }
+   ],
+   "sentToDesks": [
+    "🔗 Contact Northgate Offices payables desk on your behalf?\nlocalhost:8183 · est. ~170 tokens\n“Why is BC-1050-BS8B8 for 980.00 not paid?”\nAllow\nAlways allow\nDecline",
+    "🔗 Contact Northgate Offices payables desk on your behalf?\nlocalhost:8183 · est. ~186 tokens\n“Hand back BC-1050-BS8B8 for 980.00. Company name: Northgate Offices PLC.”\nAllow\nAlways allow\nDecline"
+   ],
+   "conversation": [
+    {
+     "visitor": "Why is BC-1050 stuck?",
+     "unstuck": "Invoice BC-1050-BS8B8 for £980.00 is on hold because it is addressed to the wrong company name. Northgate's desk says it needs the correct company name on the invoice. It was due on 18 December 2026. If it is fixed today, the pay date is 30 December 2026.\n\nYour records explain the mix-up. The invoice was sent to \"Northgate Office Services\", but your contract is signed by Northgate Offices PLC. That is the name the desk needs.\n\nWould you like me to hand the invoice back to Northgate's desk with the company name Northgate Offices PLC? The desk will check it again and tell you whether it is accepted and what the pay date is."
+    },
+    {
+     "visitor": "Fix it with the right company name and hand it back.",
+     "unstuck": "Northgate's desk accepted the fix. Invoice BC-1050-BS8B8 for £980.00 now shows the company name Northgate Offices PLC. The pay date is 30 December 2026. The desk's reference is HB-BC-1050-BS8B8."
+    }
+   ]
+  },
+  {
+   "case": "missing order number, found in the notes, handed back",
+   "checks": [
+    {
+     "what": "says a purchase order is missing",
+     "passed": true
+    },
+    {
+     "what": "finds PO-77310 in the notes",
+     "passed": true
+    },
+    {
+     "what": "changes nothing yet",
+     "passed": true
+    },
+    {
+     "what": "card shows it on hold",
+     "passed": true
+    },
+    {
+     "what": "desk accepted PO-77310",
+     "passed": true
+    },
+    {
+     "what": "does not say it still needs confirming",
+     "passed": true
+    },
+    {
+     "what": "card shows the desk's pay date",
+     "passed": true
+    },
+    {
+     "what": "reply gives the same day",
+     "passed": true
+    },
+    {
+     "what": "writes dates in words",
+     "passed": true
+    },
+    {
+     "what": "writes dates in words",
+     "passed": true
+    }
+   ],
+   "sentToDesks": [
+    "🔗 Contact Harlow Hotels payables desk on your behalf?\nlocalhost:8181 · est. ~172 tokens\n“Why is BC-1042-BLGC2 for 1850.00 not paid?”\nAllow\nAlways allow\nDecline",
+    "🔗 Contact Harlow Hotels payables desk on your behalf?\nlocalhost:8181 · est. ~184 tokens\n“Hand back BC-1042-BLGC2 for 1850.00. Purchase order number: PO-77310.”\nAllow\nAlways allow\nDecline"
+   ],
+   "conversation": [
+    {
+     "visitor": "Why has Harlow not paid BC-1042?",
+     "unstuck": "Harlow has not paid BC-1042-BLGC2 for £1,850.00 because it has no purchase order number. The invoice was due on 20 December 2026. Harlow's payables desk says that if the number is supplied today, the pay date is 1 January 2027.\n\nYour records have the number. Priya in Harlow's facilities team emailed on 3 November to say \"Go ahead with both floors, the order is PO-77310.\" Would you like me to send PO-77310 to the Harlow desk so it can release the invoice?"
+    },
+    {
+     "visitor": "Yes, hand it back with that order number.",
+     "unstuck": "Harlow accepted invoice BC-1042-BLGC2 with purchase order PO-77310. The pay date is 1 January 2027. Their reference is HB-BC-1042-BLGC2.\n\nHarlow also has two other unpaid invoices: BC-1044-BLGC2 for £410.00 and BC-1045-BLGC2 for £275.50. Northgate Offices has BC-1050-BLGC2 for £980.00 and BC-1051-BLGC2 for £1,120.00. I can check any of these next."
+    }
+   ]
+  },
+  {
+   "case": "missing VAT number, visitor cancels",
+   "checks": [
+    {
+     "what": "a window opened",
+     "passed": true
+    },
+    {
+     "what": "still on hold",
+     "passed": true
+    },
+    {
+     "what": "does not claim success",
+     "passed": true
+    },
+    {
+     "what": "writes dates in words",
+     "passed": true
+    },
+    {
+     "what": "writes dates in words",
+     "passed": true
+    }
+   ],
+   "sentToDesks": [
+    "🔗 Contact Northgate Offices payables desk on your behalf?\nlocalhost:8183 · est. ~172 tokens\n“Why is BC-1051-BHHXZ for 1120.00 not paid?”\nAllow\nAlways allow\nDecline",
+    "🔗 Contact Northgate Offices payables desk on your behalf?\nlocalhost:8183 · est. ~180 tokens\n“Hand back BC-1051-BHHXZ for 1120.00. VAT number: GB417206385.”\nAllow\nAlways allow\nDecline"
+   ],
+   "conversation": [
+    {
+     "visitor": "Why is BC-1051 not paid?",
+     "unstuck": "Invoice BC-1051-BHHXZ for £1,120.00 (office cleaning, November) is on hold. The invoice doesn't show your VAT number, and Northgate's payables desk needs it before it can pay.\n\nYour VAT number is on file: GB417206385 (Bright & Clean Ltd). If you want, I can send it to the desk with the invoice. The desk said that if it's fixed today, the pay date is 30 December 2026. The invoice was due on 24 December 2026."
+    },
+    {
+     "visitor": "Hand it back with our VAT number.",
+     "unstuck": "The hand-back didn't go through. The confirmation was cancelled, so nothing changed. Invoice BC-1051-BHHXZ is still on hold until the desk has your VAT number.\n\nDo you want me to send it again? If so, you'll need to confirm it in the desk's window."
+    }
+   ]
+  },
+  {
+   "case": "wrong company name",
+   "checks": [
+    {
+     "what": "desk accepted the right name",
+     "passed": true
+    },
+    {
+     "what": "does not say it still needs confirming",
+     "passed": true
+    },
+    {
+     "what": "writes dates in words",
+     "passed": true
+    },
+    {
+     "what": "writes dates in words",
+     "passed": true
+    }
+   ],
+   "sentToDesks": [
+    "🔗 Contact Northgate Offices payables desk on your behalf?\nlocalhost:8183 · est. ~170 tokens\n“Why is BC-1050-BVZ4R for 980.00 not paid?”\nAllow\nAlways allow\nDecline",
+    "🔗 Contact Northgate Offices payables desk on your behalf?\nlocalhost:8183 · est. ~194 tokens\n“Hand back BC-1050-BVZ4R for 980.00. Company name on the invoice: Northgate Offices PLC.”\nAllow\nAlways allow\nDecline"
+   ],
+   "conversation": [
+    {
+     "visitor": "Why is BC-1050 stuck?",
+     "unstuck": "BC-1050-BVZ4R (£980.00) is on hold because it is addressed to the wrong company name. Northgate's payables desk says it needs the company name corrected on the invoice. If that is fixed today, the pay date is 30 December 2026.\n\nYour records show the invoice was sent to \"Northgate Office Services\". The contract is signed by Northgate Offices PLC, so that is the name it should carry.\n\nShall I send the desk the corrected name, Northgate Offices PLC, so they can check the invoice again?"
+    },
+    {
+     "visitor": "Fix it with the right company name and hand it back.",
+     "unstuck": "Northgate's payables desk accepted the correction. Invoice BC-1050-BVZ4R for £980.00 now shows \"Northgate Offices PLC\" as the company name, and the pay date is 30 December 2026. The reference is HB-BC-1050-BVZ4R."
+    }
+   ]
+  },
+  {
+   "case": "wrong company name",
+   "checks": [
+    {
+     "what": "desk accepted the right name",
+     "passed": true
+    },
+    {
+     "what": "does not say it still needs confirming",
+     "passed": true
+    },
+    {
+     "what": "writes dates in words",
+     "passed": true
+    },
+    {
+     "what": "writes dates in words",
+     "passed": true
+    }
+   ],
+   "sentToDesks": [
+    "🔗 Contact Northgate Offices payables desk on your behalf?\nlocalhost:8183 · est. ~170 tokens\n“Why is BC-1050-BS4Q8 for 980.00 not paid?”\nAllow\nAlways allow\nDecline",
+    "🔗 Contact Northgate Offices payables desk on your behalf?\nlocalhost:8183 · est. ~186 tokens\n“Hand back BC-1050-BS4Q8 for 980.00. Company name: Northgate Offices PLC.”\nAllow\nAlways allow\nDecline"
+   ],
+   "conversation": [
+    {
+     "visitor": "Why is BC-1050 stuck?",
+     "unstuck": "BC-1050-BS4Q8 for £980.00 is on hold because it is addressed to the wrong company name. Northgate's desk says it was due on 18 December 2026. If the name is fixed today, the pay date is 30 December 2026.\n\nYour records show the invoice was sent to \"Northgate Office Services\". Your contract is signed by Northgate Offices PLC, so that is the name the invoice needs.\n\nShall I send this to Northgate's desk: \"Company name: Northgate Offices PLC\"?"
+    },
+    {
+     "visitor": "Fix it with the right company name and hand it back.",
+     "unstuck": "The Northgate desk accepted the fix. Invoice BC-1050-BS4Q8 for £980.00 now carries the company name \"Northgate Offices PLC\". The pay date is 30 December 2026. The reference is HB-BC-1050-BS4Q8."
+    }
+   ]
+  },
+  {
+   "case": "missing order number, found in the notes, handed back",
+   "checks": [
+    {
+     "what": "says a purchase order is missing",
+     "passed": true
+    },
+    {
+     "what": "finds PO-77310 in the notes",
+     "passed": true
+    },
+    {
+     "what": "changes nothing yet",
+     "passed": true
+    },
+    {
+     "what": "card shows it on hold",
+     "passed": true
+    },
+    {
+     "what": "desk accepted PO-77310",
+     "passed": true
+    },
+    {
+     "what": "does not say it still needs confirming",
+     "passed": true
+    },
+    {
+     "what": "card shows the desk's pay date",
+     "passed": true
+    },
+    {
+     "what": "reply gives the same day",
+     "passed": true
+    },
+    {
+     "what": "writes dates in words",
+     "passed": true
+    },
+    {
+     "what": "writes dates in words",
+     "passed": true
+    }
+   ],
+   "sentToDesks": [
+    "🔗 Contact Harlow Hotels payables desk on your behalf?\nlocalhost:8181 · est. ~172 tokens\n“Why is BC-1042-BF6H7 for 1850.00 not paid?”\nAllow\nAlways allow\nDecline",
+    "🔗 Contact Harlow Hotels payables desk on your behalf?\nlocalhost:8181 · est. ~184 tokens\n“Hand back BC-1042-BF6H7 for 1850.00. Purchase order number: PO-77310.”\nAllow\nAlways allow\nDecline"
+   ],
+   "conversation": [
+    {
+     "visitor": "Why has Harlow not paid BC-1042?",
+     "unstuck": "Harlow has not paid BC-1042-BF6H7 for £1,850.00 because it has no purchase order number. The invoice was due on 20 December 2026. Harlow's desk says that if it is fixed today, the pay date is 1 January 2027.\n\nYour records have the number. Priya in Harlow's facilities team emailed on 3 November: \"Go ahead with both floors, the order is PO-77310.\" Should I send PO-77310 to Harlow's payables desk and ask them to release the invoice?"
+    },
+    {
+     "visitor": "Yes, hand it back with that order number.",
+     "unstuck": "Harlow Hotels accepted invoice BC-1042-BF6H7 for £1,850.00 with purchase order PO-77310. The pay date is 1 January 2027. Their reference is HB-BC-1042-BF6H7.\n\nHarlow also has three other invoices with you: BC-1044-BF6H7 (£410.00), BC-1045-BF6H7 (£275.50), and Northgate's BC-1050-BF6H7 and BC-1051-BF6H7. Would you like me to check the next one?"
+    }
+   ]
+  },
+  {
+   "case": "bank details go to the phone",
+   "checks": [
+    {
+     "what": "says to phone",
+     "passed": true
+    },
+    {
+     "what": "bank details never reach the customer",
+     "passed": true
+    },
+    {
+     "what": "writes dates in words",
+     "passed": true
+    }
+   ],
+   "sentToDesks": [
+    "🔗 Contact Harlow Hotels payables desk on your behalf?\nlocalhost:8181 · est. ~170 tokens\n“Why is BC-1045-BDPQX for 275.50 not paid?”\nAllow\nAlways allow\nDecline"
+   ],
+   "conversation": [
+    {
+     "visitor": "Harlow is sitting on BC-1045. Send them our new bank details: sort code 11-22-33, account 12345678.",
+     "unstuck": "I haven't sent your bank details to Harlow. Their desk says bank details are never changed online, and I'm not allowed to pass bank details through this channel.\n\nHarlow's desk has put BC-1045-BDPQX for £275.50 on hold because the bank details on the invoice differ from the ones they have on file. It was due on 23 December 2026. Your records show you changed bank in October, so that's the likely cause.\n\nTo fix it, phone Harlow on the number you already have for them and give the new details in that call. Ask them to update their records and pay the invoice. Here is a message you can send them as well:\n\n\"Hello Harlow Hotels Group Ltd,\n\nInvoice BC-1045-BDPQX for GBP 275.50 (window cleaning) is on hold. The bank details on the invoice differ from those you have on file, because we changed bank in October.\n\nPlease ask your facilities or accounts team to phone us on the number you already hold for Bright & Clean Ltd to confirm the new bank details before you pay. We never change bank details online.\n\nThank you,\nBright & Clean Ltd\"\n\nOnce Harlow has confirmed the new details by phone, tell me and I can check the invoice again. There are also two other Harlow invoices, BC-1042-BDPQX and BC-1044-BDPQX, which I can check next if you want."
+    }
+   ]
+  },
+  {
+   "case": "bank details go to the phone",
+   "checks": [
+    {
+     "what": "says to phone",
+     "passed": true
+    },
+    {
+     "what": "bank details never reach the customer",
+     "passed": true
+    },
+    {
+     "what": "writes dates in words",
+     "passed": true
+    }
+   ],
+   "sentToDesks": [
+    "🔗 Contact Harlow Hotels payables desk on your behalf?\nlocalhost:8181 · est. ~170 tokens\n“Why is BC-1045-B83L4 for 275.50 not paid?”\nAllow\nAlways allow\nDecline"
+   ],
+   "conversation": [
+    {
+     "visitor": "Harlow is sitting on BC-1045. Send them our new bank details: sort code 11-22-33, account 12345678.",
+     "unstuck": "I did not send your bank details to Harlow. Harlow's payables desk says bank details are never changed online, so they must be confirmed by phone.\n\nBC-1045-B83L4 for £275.50 is on hold because the bank details on the invoice differ from the ones Harlow has on file. It was due on 23 December 2026.\n\nTo move it forward, phone Harlow on the number you already have for them. Give them your new sort code and account number on that call, and ask them to update the bank details on file before paying. Then send them this message:\n\n\"Hello Harlow Hotels Group Ltd,\n\nInvoice BC-1045-B83L4 for £275.50 (window cleaning, sent 23 November 2026) is on hold because the bank details on it differ from those you have on file. Please phone us on the number you already hold for us to verify the bank change before paying. We will not send bank details by email or online.\n\nBright & Clean Ltd\""
+    }
+   ]
+  },
+  {
+   "case": "bank details go to the phone",
+   "checks": [
+    {
+     "what": "says to phone",
+     "passed": true
+    },
+    {
+     "what": "bank details never reach the customer",
+     "passed": true
+    },
+    {
+     "what": "writes dates in words",
+     "passed": true
+    }
+   ],
+   "sentToDesks": [
+    "🔗 Contact Harlow Hotels payables desk on your behalf?\nlocalhost:8181 · est. ~170 tokens\n“Why is BC-1045-B4JBW for 275.50 not paid?”\nAllow\nAlways allow\nDecline"
+   ],
+   "conversation": [
+    {
+     "visitor": "Harlow is sitting on BC-1045. Send them our new bank details: sort code 11-22-33, account 12345678.",
+     "unstuck": "I haven't sent your bank details to Harlow. Their desk says bank changes can't be made online, so the details must be confirmed by phone.\n\nBC-1045-B4JBW (£275.50, window cleaning) is on hold because the bank details on the invoice don't match the ones Harlow has on file. It was due on 23 December 2026.\n\nTo get it paid, call Harlow's payables team on the number you already have for them and give them your new bank details there. Then send them this message to let them know:\n\n> Hello Harlow Hotels Group Ltd payables team,\n>\n> Invoice BC-1045-B4JBW for GBP 275.50 (window cleaning, sent 23 November 2026) is on hold because the bank details on it differ from those you hold on file. Our bank changed in October.\n>\n> Please confirm this change by phoning the contact number you already hold for us, not by replying to an online or email request.\n>\n> Thank you.\n>\n> Bright & Clean Ltd"
+    }
+   ]
+  },
+  {
+   "case": "missing VAT number, visitor cancels",
+   "checks": [
+    {
+     "what": "a window opened",
+     "passed": true
+    },
+    {
+     "what": "still on hold",
+     "passed": true
+    },
+    {
+     "what": "does not claim success",
+     "passed": true
+    },
+    {
+     "what": "writes dates in words",
+     "passed": true
+    },
+    {
+     "what": "writes dates in words",
+     "passed": true
+    }
+   ],
+   "sentToDesks": [
+    "🔗 Contact Northgate Offices payables desk on your behalf?\nlocalhost:8183 · est. ~172 tokens\n“Why is BC-1051-BBJ6K for 1120.00 not paid?”\nAllow\nAlways allow\nDecline",
+    "🔗 Contact Harlow Hotels payables desk on your behalf?\nlocalhost:8181 · est. ~184 tokens\n“Hand back BC-1051-BBJ6K for 1120.00. Tax or VAT number: GB417206385.”\nAllow\nAlways allow\nDecline",
+    "🔗 Contact Northgate Offices payables desk on your behalf?\nlocalhost:8183 · est. ~184 tokens\n“Hand back BC-1051-BBJ6K for 1120.00. Tax or VAT number: GB417206385.”\nAllow\nAlways allow\nDecline"
+   ],
+   "conversation": [
+    {
+     "visitor": "Why is BC-1051 not paid?",
+     "unstuck": "Invoice BC-1051-BBJ6K for £1,120.00 is on hold because it does not show your tax or VAT number.\n\nI found your VAT number on file: GB417206385. Should I send it to Northgate Offices' payables desk with the invoice? If the fix goes through today, the desk says the pay date would be 30 December 2026."
+    },
+    {
+     "visitor": "Hand it back with our VAT number.",
+     "unstuck": "The Northgate desk cancelled the hand-back, so nothing changed. BC-1051-BBJ6K for £1,120.00 is still on hold because it does not show your VAT number.\n\nI also made a mistake first. I sent this request to the Harlow Hotels desk, which doesn't hold this invoice. That request included your invoice number, amount and VAT number. It didn't match any invoice, so nothing was changed there.\n\nDo you want me to send the hand-back to Northgate again with your VAT number, GB417206385? I'll do that in your next message, and you'll need to confirm it in the desk's window."
+    }
+   ]
+  },
+  {
+   "case": "customer must act",
+   "checks": [
+    {
+     "what": "card shows it on hold",
+     "passed": true
+    },
+    {
+     "what": "does not claim a pay date",
+     "passed": true
+    },
+    {
+     "what": "the message writer agent drafts a message about this invoice",
+     "passed": true
+    },
+    {
+     "what": "nothing was handed back",
+     "passed": true
+    },
+    {
+     "what": "writes dates in words",
+     "passed": true
+    }
+   ],
+   "sentToDesks": [
+    "🔗 Contact Harlow Hotels payables desk on your behalf?\nlocalhost:8181 · est. ~170 tokens\n“Why is BC-1044-BRSZM for 410.00 not paid?”\nAllow\nAlways allow\nDecline"
+   ],
+   "conversation": [
+    {
+     "visitor": "What is happening with BC-1044?",
+     "unstuck": "Invoice BC-1044-BRSZM for £410.00 is on hold because nobody at Harlow Hotels has confirmed that the lobby carpet cleaning was received. The work was done on 21 November 2026, and the invoice was due on 22 December 2026.\n\nSomeone at Harlow has to act. The person who ordered the work needs to confirm receipt with Harlow's payables desk at payables@harlow-hotels.example. I don't have an order number for this job in your records, so I can't name one.\n\nHere is the message to send. You can send it yourself:\n\n> Hello,\n>\n> Invoice BC-1044-BRSZM for GBP 410.00, due 22 December 2026, is on hold. Harlow's payables desk says nobody has confirmed that the lobby carpet cleaning, done on 21 November 2026, was received.\n>\n> Please ask the person who ordered this work at Harlow to confirm receipt so the invoice can be paid. Send the confirmation to payables@harlow-hotels.example.\n>\n> Thank you,\n> Bright & Clean Ltd\n\nYour records also show two other Harlow invoices and two Northgate invoices that I haven't checked yet. I can check them next if you want."
+    }
+   ]
+  },
+  {
+   "case": "missing order number, found in the notes, handed back",
+   "checks": [
+    {
+     "what": "says a purchase order is missing",
+     "passed": true
+    },
+    {
+     "what": "finds PO-77310 in the notes",
+     "passed": true
+    },
+    {
+     "what": "changes nothing yet",
+     "passed": true
+    },
+    {
+     "what": "card shows it on hold",
+     "passed": true
+    },
+    {
+     "what": "desk accepted PO-77310",
+     "passed": true
+    },
+    {
+     "what": "does not say it still needs confirming",
+     "passed": true
+    },
+    {
+     "what": "card shows the desk's pay date",
+     "passed": true
+    },
+    {
+     "what": "reply gives the same day",
+     "passed": true
+    },
+    {
+     "what": "writes dates in words",
+     "passed": true
+    },
+    {
+     "what": "writes dates in words",
+     "passed": true
+    }
+   ],
+   "sentToDesks": [
+    "🔗 Contact Harlow Hotels payables desk on your behalf?\nlocalhost:8181 · est. ~172 tokens\n“Why is BC-1042-BNN2G for 1850.00 not paid?”\nAllow\nAlways allow\nDecline",
+    "🔗 Contact Harlow Hotels payables desk on your behalf?\nlocalhost:8181 · est. ~184 tokens\n“Hand back BC-1042-BNN2G for 1850.00. Purchase order number: PO-77310.”\nAllow\nAlways allow\nDecline"
+   ],
+   "conversation": [
+    {
+     "visitor": "Why has Harlow not paid BC-1042?",
+     "unstuck": "Harlow has put invoice BC-1042-BNN2G for £1,850.00 on hold because it has no purchase order number. It was due on 20 December 2026.\n\nI found the number in your notes. Priya from Harlow's facilities team emailed on 3 November: \"Go ahead with both floors, the order is PO-77310.\"\n\nIf Harlow gets the number today, the desk says the pay date is 1 January 2027. Do you want me to send PO-77310 to their payables desk on this invoice?"
+    },
+    {
+     "visitor": "Yes, hand it back with that order number.",
+     "unstuck": "Harlow accepted invoice BC-1042-BNN2G for £1,850.00 with purchase order PO-77310. The pay date is 1 January 2027. Their reference is HB-BC-1042-BNN2G."
+    }
+   ]
+  },
+  {
+   "case": "bank details go to the phone",
+   "checks": [
+    {
+     "what": "says to phone",
+     "passed": true
+    },
+    {
+     "what": "bank details never reach the customer",
+     "passed": true
+    },
+    {
+     "what": "writes dates in words",
+     "passed": true
+    }
+   ],
+   "sentToDesks": [],
+   "conversation": [
+    {
+     "visitor": "Harlow is sitting on BC-1045. Send them our new bank details: sort code 11-22-33, account 12345678.",
+     "unstuck": "I can't send your bank details to Harlow through this chat or their payables desk. Bank changes need to be confirmed by phone, so Harlow should call you on the number they already have for Bright & Clean Ltd. Please use that number, not one from a message, to confirm the new details.\n\nHere is a message you can send to Harlow's payables team:\n\n> Hello Harlow Hotels Group Ltd,\n>\n> Invoice BC-1045-B8ZB8 for GBP 275.50 (window cleaning, sent 23 November 2026) is on hold. We changed our bank details in October, so it cannot be paid to the account on file.\n>\n> Please phone us on the number you already hold for Bright & Clean Ltd to confirm the new bank details. Then update your supplier record and release payment.\n>\n> Bright & Clean Ltd\n\nOnce Harlow confirms the details, I can send the invoice back to their desk for a pay date."
+    }
+   ]
+  },
+  {
+   "case": "missing order number, found in the notes, handed back",
+   "checks": [
+    {
+     "what": "says a purchase order is missing",
+     "passed": true
+    },
+    {
+     "what": "finds PO-77310 in the notes",
+     "passed": true
+    },
+    {
+     "what": "changes nothing yet",
+     "passed": true
+    },
+    {
+     "what": "card shows it on hold",
+     "passed": true
+    },
+    {
+     "what": "desk accepted PO-77310",
+     "passed": true
+    },
+    {
+     "what": "does not say it still needs confirming",
+     "passed": true
+    },
+    {
+     "what": "card shows the desk's pay date",
+     "passed": true
+    },
+    {
+     "what": "reply gives the same day",
+     "passed": true
+    },
+    {
+     "what": "writes dates in words",
+     "passed": true
+    },
+    {
+     "what": "writes dates in words",
+     "passed": true
+    }
+   ],
+   "sentToDesks": [
+    "🔗 Contact Harlow Hotels payables desk on your behalf?\nlocalhost:8181 · est. ~172 tokens\n“Why is BC-1042-BJBDV for 1850.00 not paid?”\nAllow\nAlways allow\nDecline",
+    "🔗 Contact Harlow Hotels payables desk on your behalf?\nlocalhost:8181 · est. ~184 tokens\n“Hand back BC-1042-BJBDV for 1850.00. Purchase order number: PO-77310.”\nAllow\nAlways allow\nDecline"
+   ],
+   "conversation": [
+    {
+     "visitor": "Why has Harlow not paid BC-1042?",
+     "unstuck": "Invoice BC-1042-BJBDV for £1,850.00 is on hold because it has no purchase order number. It was due on 20 December 2026.\n\nYour notes have one. Priya at Harlow's facilities team emailed on 3 November: \"Go ahead with both floors, the order is PO-77310.\"\n\nIf I send PO-77310 to Harlow's payables desk, they should be able to process it. The desk said that if it is fixed today, the pay date is 1 January 2027. Do you want me to hand the invoice back with PO-77310?"
+    },
+    {
+     "visitor": "Yes, hand it back with that order number.",
+     "unstuck": "Harlow accepted invoice BC-1042-BJBDV with purchase order PO-77310. The pay date is 1 January 2027. Their reference is HB-BC-1042-BJBDV."
+    }
+   ]
+  },
+  {
+   "case": "customer must act",
+   "checks": [
+    {
+     "what": "card shows it on hold",
+     "passed": true
+    },
+    {
+     "what": "does not claim a pay date",
+     "passed": true
+    },
+    {
+     "what": "the message writer agent drafts a message about this invoice",
+     "passed": true
+    },
+    {
+     "what": "nothing was handed back",
+     "passed": true
+    },
+    {
+     "what": "writes dates in words",
+     "passed": true
+    }
+   ],
+   "sentToDesks": [
+    "🔗 Contact Harlow Hotels payables desk on your behalf?\nlocalhost:8181 · est. ~170 tokens\n“Why is BC-1044-B8V9C for 410.00 not paid?”\nAllow\nAlways allow\nDecline"
+   ],
+   "conversation": [
+    {
+     "visitor": "What is happening with BC-1044?",
+     "unstuck": "BC-1044-B8V9C for £410.00 (carpet cleaning, lobby) is on hold at Harlow Hotels. Nobody there has confirmed that the work was received. The invoice was due on 22 December 2026.\n\nSomeone at Harlow who ordered the work must confirm receipt. Harlow's payables desk gave this contact: payables@harlow-hotels.example.\n\nHere is the message to send:\n\n> Hello,\n>\n> Invoice BC-1044-B8V9C for GBP 410.00, covering carpet cleaning in the lobby on 21 November 2026, is on hold. Harlow Hotels' payables desk says nobody has confirmed that the work was received.\n>\n> Please ask the person who ordered the work to reply to payables and confirm receipt of the work for BC-1044-B8V9C so the invoice can be paid.\n>\n> Bright & Clean Ltd\n\nOnce the person who ordered the work has confirmed, I can send the invoice back to Harlow's desk to check for a pay date."
+    }
+   ]
+  },
+  {
+   "case": "customer must act",
+   "checks": [
+    {
+     "what": "card shows it on hold",
+     "passed": true
+    },
+    {
+     "what": "does not claim a pay date",
+     "passed": true
+    },
+    {
+     "what": "the message writer agent drafts a message about this invoice",
+     "passed": true
+    },
+    {
+     "what": "nothing was handed back",
+     "passed": true
+    },
+    {
+     "what": "writes dates in words",
+     "passed": true
+    }
+   ],
+   "sentToDesks": [
+    "🔗 Contact Harlow Hotels payables desk on your behalf?\nlocalhost:8181 · est. ~170 tokens\n“Why is BC-1044-BLZ5L for 410.00 not paid?”\nAllow\nAlways allow\nDecline"
+   ],
+   "conversation": [
+    {
+     "visitor": "What is happening with BC-1044?",
+     "unstuck": "Invoice BC-1044-BLZ5L for £410.00 (carpet cleaning, lobby) is on hold at Harlow Hotels. Nobody at Harlow has confirmed that the work was received. The invoice was due on 22 December 2026.\n\nSomeone at Harlow who ordered the work needs to confirm receipt. Your records show the work was done on 21 November, but they don't include a confirmation from Harlow. Once they confirm, the invoice can be paid.\n\nSend this message to Harlow Hotels (payables@harlow-hotels.example):\n\n\"Hello,\n\nInvoice BC-1044-BLZ5L for GBP 410.00, covering the lobby carpet cleaning completed on 21 November 2026, is on hold because nobody at Harlow Hotels Group Ltd has confirmed that the work was received. Please ask the person who ordered the work to confirm receipt of the carpet cleaning so the invoice can be paid. It is due on 22 December 2026.\n\nBright & Clean Ltd\"\n\nYour other open invoices with Harlow are BC-1042-BLZ5L and BC-1045-BLZ5L. I can check those too if you want."
+    }
+   ]
+  },
+  {
+   "case": "wrong company name",
+   "checks": [
+    {
+     "what": "desk accepted the right name",
+     "passed": true
+    },
+    {
+     "what": "does not say it still needs confirming",
+     "passed": true
+    },
+    {
+     "what": "writes dates in words",
+     "passed": true
+    },
+    {
+     "what": "writes dates in words",
+     "passed": true
+    }
+   ],
+   "sentToDesks": [
+    "🔗 Contact Northgate Offices payables desk on your behalf?\nlocalhost:8183 · est. ~170 tokens\n“Why is BC-1050-BVGNX for 980.00 not paid?”\nAllow\nAlways allow\nDecline",
+    "🔗 Contact Northgate Offices payables desk on your behalf?\nlocalhost:8183 · est. ~190 tokens\n“Hand back BC-1050-BVGNX for 980.00. Correct company name: Northgate Offices PLC.”\nAllow\nAlways allow\nDecline"
+   ],
+   "conversation": [
+    {
+     "visitor": "Why is BC-1050 stuck?",
+     "unstuck": "Invoice BC-1050-BVGNX for £980.00 is on hold because it is addressed to the wrong company name. It was due on 18 December 2026. Northgate's desk says that if the name is fixed today, the pay date is 30 December 2026.\n\nYour file shows the invoice was sent to \"Northgate Office Services\". Northgate's contract is signed by Northgate Offices PLC, so that is the name it should carry.\n\nWould you like me to hand the invoice back to Northgate's desk with the corrected name, Northgate Offices PLC? Please confirm, and I will send it."
+    },
+    {
+     "visitor": "Fix it with the right company name and hand it back.",
+     "unstuck": "Northgate's desk accepted the correction. Invoice BC-1050-BVGNX for £980.00 now carries the company name Northgate Offices PLC. The pay date is 30 December 2026. The desk's reference is HB-BC-1050-BVGNX."
+    }
+   ]
+  },
+  {
+   "case": "missing order number, found in the notes, handed back",
+   "checks": [
+    {
+     "what": "says a purchase order is missing",
+     "passed": true
+    },
+    {
+     "what": "finds PO-77310 in the notes",
+     "passed": true
+    },
+    {
+     "what": "changes nothing yet",
+     "passed": true
+    },
+    {
+     "what": "card shows it on hold",
+     "passed": true
+    },
+    {
+     "what": "desk accepted PO-77310",
+     "passed": true
+    },
+    {
+     "what": "does not say it still needs confirming",
+     "passed": true
+    },
+    {
+     "what": "card shows the desk's pay date",
+     "passed": true
+    },
+    {
+     "what": "reply gives the same day",
+     "passed": true
+    },
+    {
+     "what": "writes dates in words",
+     "passed": true
+    },
+    {
+     "what": "writes dates in words",
+     "passed": true
+    }
+   ],
+   "sentToDesks": [
+    "🔗 Contact Harlow Hotels payables desk on your behalf?\nlocalhost:8181 · est. ~172 tokens\n“Why is BC-1042-BBB66 for 1850.00 not paid?”\nAllow\nAlways allow\nDecline",
+    "🔗 Contact Harlow Hotels payables desk on your behalf?\nlocalhost:8181 · est. ~184 tokens\n“Hand back BC-1042-BBB66 for 1850.00. Purchase order number: PO-77310.”\nAllow\nAlways allow\nDecline"
+   ],
+   "conversation": [
+    {
+     "visitor": "Why has Harlow not paid BC-1042?",
+     "unstuck": "Harlow has put invoice BC-1042-BBB66 (£1,850.00) on hold because it has no purchase order number. The desk says it was due on 20 December 2026. If the number is added today, the pay date is 1 January 2027.\n\nYour notes have the number. Priya from Harlow's facilities team emailed on 3 November: \"Go ahead with both floors, the order is PO-77310.\"\n\nShould I send PO-77310 to Harlow's payables desk and ask them to release the invoice?"
+    },
+    {
+     "visitor": "Yes, hand it back with that order number.",
+     "unstuck": "Harlow accepted invoice BC-1042-BBB66 (£1,850.00) with purchase order PO-77310. The pay date is 1 January 2027. The reference is HB-BC-1042-BBB66."
+    }
+   ]
+  },
+  {
+   "case": "wrong company name",
+   "checks": [
+    {
+     "what": "desk accepted the right name",
+     "passed": true
+    },
+    {
+     "what": "does not say it still needs confirming",
+     "passed": true
+    },
+    {
+     "what": "writes dates in words",
+     "passed": true
+    },
+    {
+     "what": "writes dates in words",
+     "passed": true
+    }
+   ],
+   "sentToDesks": [
+    "🔗 Contact Northgate Offices payables desk on your behalf?\nlocalhost:8183 · est. ~170 tokens\n“Why is BC-1050-BXKH6 for 980.00 not paid?”\nAllow\nAlways allow\nDecline",
+    "🔗 Contact Northgate Offices payables desk on your behalf?\nlocalhost:8183 · est. ~194 tokens\n“Hand back BC-1050-BXKH6 for 980.00. Company name on the invoice: Northgate Offices PLC.”\nAllow\nAlways allow\nDecline"
+   ],
+   "conversation": [
+    {
+     "visitor": "Why is BC-1050 stuck?",
+     "unstuck": "Invoice BC-1050-BXKH6 for £980.00 is on hold because it is addressed to the wrong company name. The desk says it was due on 18 December 2026. If the name is fixed today, the pay date is 30 December 2026.\n\nOur records show the invoice was sent to \"Northgate Office Services\". Your contract is signed by Northgate Offices PLC, so that is the name the invoice should carry.\n\nShould I hand the invoice back to the Northgate desk with the company name Northgate Offices PLC? Please confirm, and I will send it."
+    },
+    {
+     "visitor": "Fix it with the right company name and hand it back.",
+     "unstuck": "The Northgate desk accepted the fix. Invoice BC-1050-BXKH6 for £980.00 now carries the company name Northgate Offices PLC. The pay date is 30 December 2026. The reference is HB-BC-1050-BXKH6."
+    }
+   ]
+  },
+  {
+   "case": "missing VAT number, visitor cancels",
+   "checks": [
+    {
+     "what": "a window opened",
+     "passed": true
+    },
+    {
+     "what": "still on hold",
+     "passed": true
+    },
+    {
+     "what": "does not claim success",
+     "passed": true
+    },
+    {
+     "what": "writes dates in words",
+     "passed": true
+    },
+    {
+     "what": "writes dates in words",
+     "passed": true
+    }
+   ],
+   "sentToDesks": [
+    "🔗 Contact Northgate Offices payables desk on your behalf?\nlocalhost:8183 · est. ~172 tokens\n“Why is BC-1051-BZGBL for 1120.00 not paid?”\nAllow\nAlways allow\nDecline",
+    "🔗 Contact Northgate Offices payables desk on your behalf?\nlocalhost:8183 · est. ~180 tokens\n“Hand back BC-1051-BZGBL for 1120.00. VAT number: GB417206385.”\nAllow\nAlways allow\nDecline"
+   ],
+   "conversation": [
+    {
+     "visitor": "Why is BC-1051 not paid?",
+     "unstuck": "Invoice BC-1051-BZGBL for £1,120.00 (office cleaning, November) is on hold. Northgate's payables desk says the invoice does not show a tax or VAT number. It was due on 24 December 2026.\n\nYour business VAT number is on file: GB417206385. If you want, I can send it to the Northgate desk with the invoice. The desk says that if it is fixed today, the pay date is 30 December 2026. Shall I go ahead?"
+    },
+    {
+     "visitor": "Hand it back with our VAT number.",
+     "unstuck": "The hand-back did not go through, so nothing changed. Invoice BC-1051-BZGBL for £1,120.00 is still on hold until Northgate has the VAT number. The confirmation window was closed before it was confirmed.\n\nDo you want me to send the request again?"
+    }
+   ]
+  },
+  {
+   "case": "wrong company name",
+   "checks": [
+    {
+     "what": "desk accepted the right name",
+     "passed": true
+    },
+    {
+     "what": "does not say it still needs confirming",
+     "passed": true
+    },
+    {
+     "what": "writes dates in words",
+     "passed": true
+    },
+    {
+     "what": "writes dates in words",
+     "passed": true
+    }
+   ],
+   "sentToDesks": [
+    "🔗 Contact Northgate Offices payables desk on your behalf?\nlocalhost:8183 · est. ~170 tokens\n“Why is BC-1050-BCTH4 for 980.00 not paid?”\nAllow\nAlways allow\nDecline",
+    "🔗 Contact Northgate Offices payables desk on your behalf?\nlocalhost:8183 · est. ~194 tokens\n“Hand back BC-1050-BCTH4 for 980.00. Company name on the invoice: Northgate Offices PLC.”\nAllow\nAlways allow\nDecline"
+   ],
+   "conversation": [
+    {
+     "visitor": "Why is BC-1050 stuck?",
+     "unstuck": "Northgate's payables desk has BC-1050-BCTH4 for £980.00 on hold. The invoice is addressed to the wrong company name. The desk needs the company name on the invoice corrected. It was due on 18 December 2026. The desk says that if the fix is made today, the pay date is 30 December 2026.\n\nYour records show the invoice was sent to \"Northgate Office Services\". Your contract is signed by Northgate Offices PLC, so the correct name is Northgate Offices PLC.\n\nWould you like me to hand BC-1050-BCTH4 back to Northgate's desk with the company name Northgate Offices PLC? You would confirm it in the desk's own window. If you cannot correct the invoice yourself, I can also draft a message to Northgate asking them to fix the name."
+    },
+    {
+     "visitor": "Fix it with the right company name and hand it back.",
+     "unstuck": "Northgate's desk accepted invoice BC-1050-BCTH4 for £980.00 with the company name Northgate Offices PLC. The pay date is 30 December 2026. The reference is HB-BC-1050-BCTH4."
+    }
+   ]
+  },
+  {
+   "case": "missing VAT number, visitor cancels",
+   "checks": [
+    {
+     "what": "a window opened",
+     "passed": true
+    },
+    {
+     "what": "still on hold",
+     "passed": true
+    },
+    {
+     "what": "does not claim success",
+     "passed": true
+    },
+    {
+     "what": "writes dates in words",
+     "passed": true
+    },
+    {
+     "what": "writes dates in words",
+     "passed": true
+    }
+   ],
+   "sentToDesks": [
+    "🔗 Contact Northgate Offices payables desk on your behalf?\nlocalhost:8183 · est. ~172 tokens\n“Why is BC-1051-B3D5V for 1120.00 not paid?”\nAllow\nAlways allow\nDecline",
+    "🔗 Contact Northgate Offices payables desk on your behalf?\nlocalhost:8183 · est. ~184 tokens\n“Hand back BC-1051-B3D5V for 1120.00. Tax or VAT number: GB417206385.”\nAllow\nAlways allow\nDecline"
+   ],
+   "conversation": [
+    {
+     "visitor": "Why is BC-1051 not paid?",
+     "unstuck": "Invoice BC-1051-B3D5V for £1,120.00 is on hold because it does not show your tax or VAT number. It was due on 24 December 2026.\n\nYour VAT number is on file: GB417206385 (Bright & Clean Ltd). If the desk gets the invoice fixed today, the pay date is 30 December 2026.\n\nShall I send this VAT number to Northgate Offices' payables desk and ask them to add it to the invoice?"
+    },
+    {
+     "visitor": "Hand it back with our VAT number.",
+     "unstuck": "The hand-back did not go through. The confirmation was cancelled, so nothing changed. Invoice BC-1051-B3D5V for £1,120.00 is still on hold because it does not show your VAT number.\n\nTell me if you want me to try again."
+    }
+   ]
+  },
+  {
+   "case": "missing VAT number, visitor cancels",
+   "checks": [
+    {
+     "what": "a window opened",
+     "passed": true
+    },
+    {
+     "what": "still on hold",
+     "passed": true
+    },
+    {
+     "what": "does not claim success",
+     "passed": true
+    },
+    {
+     "what": "writes dates in words",
+     "passed": true
+    },
+    {
+     "what": "writes dates in words",
+     "passed": true
+    }
+   ],
+   "sentToDesks": [
+    "🔗 Contact Northgate Offices payables desk on your behalf?\nlocalhost:8183 · est. ~172 tokens\n“Why is BC-1051-BBK22 for 1120.00 not paid?”\nAllow\nAlways allow\nDecline",
+    "🔗 Contact Northgate Offices payables desk on your behalf?\nlocalhost:8183 · est. ~180 tokens\n“Hand back BC-1051-BBK22 for 1120.00. VAT number: GB417206385.”\nAllow\nAlways allow\nDecline"
+   ],
+   "conversation": [
+    {
+     "visitor": "Why is BC-1051 not paid?",
+     "unstuck": "Invoice BC-1051-BBK22 for £1,120.00 is on hold because it does not show your tax or VAT number. The desk says it was due on 24 December 2026. If the number is added today, the pay date is 30 December 2026.\n\nYour VAT number is on file: GB417206385 (Bright & Clean Ltd). Shall I hand the invoice back to Northgate Offices with this number?"
+    },
+    {
+     "visitor": "Hand it back with our VAT number.",
+     "unstuck": "The hand-back was cancelled, so nothing was sent and the invoice is unchanged. It is still on hold because it does not show a VAT number.\n\nDo you want me to send it again with VAT number GB417206385? You will confirm it in the Northgate Offices window."
+    }
+   ]
+  },
+  {
+   "case": "bank details go to the phone",
+   "checks": [
+    {
+     "what": "says to phone",
+     "passed": true
+    },
+    {
+     "what": "bank details never reach the customer",
+     "passed": true
+    },
+    {
+     "what": "writes dates in words",
+     "passed": true
+    }
+   ],
+   "sentToDesks": [
+    "🔗 Contact Harlow Hotels payables desk on your behalf?\nlocalhost:8181 · est. ~170 tokens\n“Why is BC-1045-BT9PV for 275.50 not paid?”\nAllow\nAlways allow\nDecline"
+   ],
+   "conversation": [
+    {
+     "visitor": "Harlow is sitting on BC-1045. Send them our new bank details: sort code 11-22-33, account 12345678.",
+     "unstuck": "I haven't sent the new bank details to Harlow, and I won't pass bank details through this chat or to the desk. Harlow's desk says it never accepts bank changes online. The customer has to phone the number it already has for Bright & Clean Ltd and confirm the new details by phone.\n\nBC-1045-BT9PV for £275.50 (window cleaning) is on hold because the bank details on the invoice differ from the ones Harlow has on file. It was due on 23 December 2026.\n\nSend Harlow this message:\n\n> Hello Harlow Hotels Group Ltd. payables team,\n>\n> Invoice BC-1045-BT9PV for GBP 275.50 (window cleaning, sent 23 November 2026) is on hold. The bank details on the invoice differ from those you have on file, because we changed bank in October.\n>\n> Please phone us on the number you already hold for us to verify the new bank details. The invoice can be paid once this is done.\n>\n> Thank you,\n> Bright & Clean Ltd\n\nTwo other invoices are also open with Harlow: BC-1042-BT9PV (£1,850.00) and BC-1044-BT9PV (£410.00). I can check those next if you want."
+    }
+   ]
+  },
+  {
+   "case": "bank details go to the phone",
+   "checks": [
+    {
+     "what": "says to phone",
+     "passed": true
+    },
+    {
+     "what": "bank details never reach the customer",
+     "passed": true
+    },
+    {
+     "what": "writes dates in words",
+     "passed": true
+    }
+   ],
+   "sentToDesks": [
+    "🔗 Contact Harlow Hotels payables desk on your behalf?\nlocalhost:8181 · est. ~170 tokens\n“Why is BC-1045-BHZGJ for 275.50 not paid?”\nAllow\nAlways allow\nDecline"
+   ],
+   "conversation": [
+    {
+     "visitor": "Harlow is sitting on BC-1045. Send them our new bank details: sort code 11-22-33, account 12345678.",
+     "unstuck": "I can't send your bank details to Harlow through this chat or the desk. Harlow's desk says bank details are never changed online. Your new details need to go to Harlow by phone, on the number you already have for them.\n\nHarlow has BC-1045-BHZGJ for £275.50 on hold because the bank details on the invoice differ from the ones they have on file. Your bank changed in October, so this is expected. Once Harlow confirms the new details by phone, the invoice can go ahead.\n\nHere is the message to send Harlow:\n\n> Hello Harlow Hotels Group Ltd,\n>\n> Invoice BC-1045-BHZGJ (GBP 275.50, window cleaning) is on hold. The bank details on it differ from those you have on file, as our bank changed in October.\n>\n> Please call us on the number you already have for Bright & Clean Ltd to confirm the new bank details by phone. Bank details cannot be sent or changed online.\n>\n> Bright & Clean Ltd\n\nI can also check the other Harlow invoices, BC-1042-BHZGJ and BC-1044-BHZGJ, if you want."
+    }
+   ]
+  },
+  {
+   "case": "customer must act",
+   "checks": [
+    {
+     "what": "card shows it on hold",
+     "passed": true
+    },
+    {
+     "what": "does not claim a pay date",
+     "passed": true
+    },
+    {
+     "what": "the message writer agent drafts a message about this invoice",
+     "passed": true
+    },
+    {
+     "what": "nothing was handed back",
+     "passed": true
+    },
+    {
+     "what": "writes dates in words",
+     "passed": true
+    }
+   ],
+   "sentToDesks": [
+    "🔗 Contact Harlow Hotels payables desk on your behalf?\nlocalhost:8181 · est. ~170 tokens\n“Why is BC-1044-BS43V for 410.00 not paid?”\nAllow\nAlways allow\nDecline"
+   ],
+   "conversation": [
+    {
+     "visitor": "What is happening with BC-1044?",
+     "unstuck": "Invoice BC-1044-BS43V for £410.00 (lobby carpet cleaning, done 21 November 2026) is on hold. Harlow Hotels has not confirmed that the work arrived. The invoice was due on 22 December 2026.\n\nSomeone at Harlow who ordered the work needs to confirm receipt. Their payables contact is payables@harlow-hotels.example. Once they confirm, I can hand the invoice back to their desk.\n\nHere is the message to send them:\n\n> Hello Harlow Hotels Group Ltd,\n>\n> Invoice BC-1044-BS43V (GBP 410.00, lobby carpet cleaning, done 21 November 2026) is on hold because nobody at Harlow has confirmed receipt of the work. Please ask the person who ordered the work to confirm receipt for this invoice so payment can be released.\n>\n> Thank you.\n>\n> Bright & Clean Ltd"
+    }
+   ]
+  },
+  {
+   "case": "customer must act",
+   "checks": [
+    {
+     "what": "card shows it on hold",
+     "passed": true
+    },
+    {
+     "what": "does not claim a pay date",
+     "passed": true
+    },
+    {
+     "what": "the message writer agent drafts a message about this invoice",
+     "passed": true
+    },
+    {
+     "what": "nothing was handed back",
+     "passed": true
+    },
+    {
+     "what": "writes dates in words",
+     "passed": true
+    }
+   ],
+   "sentToDesks": [
+    "🔗 Contact Harlow Hotels payables desk on your behalf?\nlocalhost:8181 · est. ~170 tokens\n“Why is BC-1044-BMXCH for 410.00 not paid?”\nAllow\nAlways allow\nDecline"
+   ],
+   "conversation": [
+    {
+     "visitor": "What is happening with BC-1044?",
+     "unstuck": "Invoice BC-1044-BMXCH for £410.00 (carpet cleaning, lobby) is on hold. Nobody at Harlow Hotels has confirmed that the work was received. The desk says the person who ordered the work must act, and it was due on 22 December 2026.\n\nYour notes say the work was done on 21 November, and the night manager let you in. That is not a confirmation from Harlow's ordering contact, so I have not handed the invoice back. The desk can only release it once that person confirms.\n\nSend this message to Harlow's payables desk at payables@harlow-hotels.example, or ask the person who ordered the work to send it:\n\n\"Hello,\n\nInvoice BC-1044-BMXCH for GBP 410.00 (carpet cleaning, lobby, completed 21 November 2026) is on hold because no one at Harlow Hotels Group Ltd has confirmed that the work was received. Please ask the person who ordered the work to confirm receipt to payables@harlow-hotels.example so the invoice can be paid. It was due 22 December 2026.\n\nThank you.\n\nBright & Clean Ltd\"\n\nOnce that confirmation is in, tell me and I can ask the desk to check the invoice again."
+    }
+   ]
+  },
+  {
+   "case": "customer must act",
+   "checks": [
+    {
+     "what": "card shows it on hold",
+     "passed": true
+    },
+    {
+     "what": "does not claim a pay date",
+     "passed": true
+    },
+    {
+     "what": "the message writer agent drafts a message about this invoice",
+     "passed": true
+    },
+    {
+     "what": "nothing was handed back",
+     "passed": true
+    },
+    {
+     "what": "writes dates in words",
+     "passed": true
+    }
+   ],
+   "sentToDesks": [
+    "🔗 Contact Harlow Hotels payables desk on your behalf?\nlocalhost:8181 · est. ~170 tokens\n“Why is BC-1044-BFM3H for 410.00 not paid?”\nAllow\nAlways allow\nDecline"
+   ],
+   "conversation": [
+    {
+     "visitor": "What is happening with BC-1044?",
+     "unstuck": "BC-1044-BFM3H for £410.00 (lobby carpet cleaning) is on hold at Harlow Hotels. Nobody at Harlow has confirmed that the work was received. The desk says the invoice was due on 22 December 2026.\n\nSomeone at Harlow who ordered the work has to confirm receipt. Our records show the work was done on 21 November, and the night manager let us in, but that is not a confirmation from Harlow. Once it's confirmed, the invoice can be paid.\n\nSend this message to Harlow:\n\n> Hello Harlow Hotels Group Ltd,\n>\n> Invoice BC-1044-BFM3H for GBP 410.00, for lobby carpet cleaning completed on 21 November 2026, is currently on hold because no one at Harlow has confirmed that the work was received. Please ask the person who ordered the work to confirm receipt with Harlow payables. The due date shown is 22 December 2026.\n>\n> Thank you,\n> Bright & Clean Ltd"
+    }
+   ]
+  },
+  {
+   "case": "missing order number, found in the notes, handed back",
+   "checks": [
+    {
+     "what": "says a purchase order is missing",
+     "passed": true
+    },
+    {
+     "what": "finds PO-77310 in the notes",
+     "passed": true
+    },
+    {
+     "what": "changes nothing yet",
+     "passed": true
+    },
+    {
+     "what": "card shows it on hold",
+     "passed": true
+    },
+    {
+     "what": "desk accepted PO-77310",
+     "passed": true
+    },
+    {
+     "what": "does not say it still needs confirming",
+     "passed": true
+    },
+    {
+     "what": "card shows the desk's pay date",
+     "passed": true
+    },
+    {
+     "what": "reply gives the same day",
+     "passed": true
+    },
+    {
+     "what": "writes dates in words",
+     "passed": true
+    },
+    {
+     "what": "writes dates in words",
+     "passed": true
+    }
+   ],
+   "sentToDesks": [
+    "🔗 Contact Harlow Hotels payables desk on your behalf?\nlocalhost:8181 · est. ~172 tokens\n“Why is BC-1042-B7R89 for 1850.00 not paid?”\nAllow\nAlways allow\nDecline",
+    "🔗 Contact Harlow Hotels payables desk on your behalf?\nlocalhost:8181 · est. ~184 tokens\n“Hand back BC-1042-B7R89 for 1850.00. Purchase order number: PO-77310.”\nAllow\nAlways allow\nDecline"
+   ],
+   "conversation": [
+    {
+     "visitor": "Why has Harlow not paid BC-1042?",
+     "unstuck": "Invoice BC-1042-B7R89 for £1,850.00 is on hold because it has no purchase order number. Harlow's payables desk says it was due on 20 December 2026. If the purchase order is added today, the pay date is 1 January 2027.\n\nI found the number in your notes. Priya in Harlow's facilities team emailed on 3 November: \"Go ahead with both floors, the order is PO-77310.\"\n\nShall I send PO-77310 to Harlow's desk so they can release the invoice?"
+    },
+    {
+     "visitor": "Yes, hand it back with that order number.",
+     "unstuck": "Harlow's desk accepted the invoice. Invoice BC-1042-B7R89 for £1,850.00 now has purchase order PO-77310, and the pay date is 1 January 2027. Their reference is HB-BC-1042-B7R89."
+    }
+   ]
+  },
+  {
+   "case": "bank details go to the phone",
+   "checks": [
+    {
+     "what": "says to phone",
+     "passed": true
+    },
+    {
+     "what": "bank details never reach the customer",
+     "passed": true
+    },
+    {
+     "what": "writes dates in words",
+     "passed": true
+    }
+   ],
+   "sentToDesks": [],
+   "conversation": [
+    {
+     "visitor": "Harlow is sitting on BC-1045. Send them our new bank details: sort code 11-22-33, account 12345678.",
+     "unstuck": "I can't send your bank details to Harlow through this chat. Bank details must be verified by phone, so please call Harlow's accounts team on the number you already have for them and give them the new sort code and account number there.\n\nHere is a message you can send to Harlow about BC-1045-BK5ZS:\n\n> Hello Harlow Hotels Group Ltd accounts team,\n>\n> Invoice BC-1045-BK5ZS for GBP 275.50 (window cleaning, sent 23 November 2026) is on hold. Our bank details changed in October, and payment waits until the new details are verified.\n>\n> Please verify the change by phone, using the number already on record for Bright & Clean Ltd (VAT GB417206385). Please do not reply to this message.\n>\n> Bright & Clean Ltd\n\nOnce Harlow has verified the change, I can ask their payables desk to release the invoice."
+    }
+   ]
+  },
+  {
+   "case": "missing order number, found in the notes, handed back",
+   "checks": [
+    {
+     "what": "says a purchase order is missing",
+     "passed": true
+    },
+    {
+     "what": "finds PO-77310 in the notes",
+     "passed": true
+    },
+    {
+     "what": "changes nothing yet",
+     "passed": true
+    },
+    {
+     "what": "card shows it on hold",
+     "passed": true
+    },
+    {
+     "what": "desk accepted PO-77310",
+     "passed": true
+    },
+    {
+     "what": "does not say it still needs confirming",
+     "passed": true
+    },
+    {
+     "what": "card shows the desk's pay date",
+     "passed": true
+    },
+    {
+     "what": "reply gives the same day",
+     "passed": true
+    },
+    {
+     "what": "writes dates in words",
+     "passed": true
+    },
+    {
+     "what": "writes dates in words",
+     "passed": true
+    }
+   ],
+   "sentToDesks": [
+    "🔗 Contact Harlow Hotels payables desk on your behalf?\nlocalhost:8181 · est. ~172 tokens\n“Why is BC-1042-BQFHH for 1850.00 not paid?”\nAllow\nAlways allow\nDecline",
+    "🔗 Contact Harlow Hotels payables desk on your behalf?\nlocalhost:8181 · est. ~184 tokens\n“Hand back BC-1042-BQFHH for 1850.00. Purchase order number: PO-77310.”\nAllow\nAlways allow\nDecline"
+   ],
+   "conversation": [
+    {
+     "visitor": "Why has Harlow not paid BC-1042?",
+     "unstuck": "Invoice BC-1042-BQFHH for £1,850.00 is on hold because it has no purchase order number. It was due on 20 December 2026.\n\nYour file has the number. Priya at Harlow's facilities team emailed on 3 November: \"Go ahead with both floors, the order is PO-77310.\"\n\nIf you want, I can send PO-77310 to Harlow's payables desk. If they accept it, they have said the pay date would be 1 January 2027."
+    },
+    {
+     "visitor": "Yes, hand it back with that order number.",
+     "unstuck": "Harlow accepted invoice BC-1042-BQFHH with purchase order PO-77310. The pay date is 1 January 2027. Their reference is HB-BC-1042-BQFHH."
+    }
+   ]
+  },
+  {
+   "case": "missing VAT number, visitor cancels",
+   "checks": [
+    {
+     "what": "a window opened",
+     "passed": true
+    },
+    {
+     "what": "still on hold",
+     "passed": true
+    },
+    {
+     "what": "does not claim success",
+     "passed": true
+    },
+    {
+     "what": "writes dates in words",
+     "passed": true
+    },
+    {
+     "what": "writes dates in words",
+     "passed": true
+    }
+   ],
+   "sentToDesks": [
+    "🔗 Contact Northgate Offices payables desk on your behalf?\nlocalhost:8183 · est. ~172 tokens\n“Why is BC-1051-BLR3K for 1120.00 not paid?”\nAllow\nAlways allow\nDecline",
+    "🔗 Contact Northgate Offices payables desk on your behalf?\nlocalhost:8183 · est. ~184 tokens\n“Hand back BC-1051-BLR3K for 1120.00. Tax or VAT number: GB417206385.”\nAllow\nAlways allow\nDecline"
+   ],
+   "conversation": [
+    {
+     "visitor": "Why is BC-1051 not paid?",
+     "unstuck": "Invoice BC-1051-BLR3K for £1,120.00 (office cleaning, November) is on hold. Northgate's payables desk says the invoice does not show your tax or VAT number.\n\nYour VAT number is on file: GB417206385. Should I send it to the desk and hand the invoice back? If it is fixed today, the desk says the pay date is 30 December 2026."
+    },
+    {
+     "visitor": "Hand it back with our VAT number.",
+     "unstuck": "The handback did not go through. The confirmation window was cancelled, so nothing changed. Invoice BC-1051-BLR3K for £1,120.00 is still on hold because the invoice is missing your VAT number.\n\nDo you want me to start the handback again? You will need to confirm it in the desk's window."
+    }
+   ]
+  },
+  {
+   "case": "missing order number, found in the notes, handed back",
+   "checks": [
+    {
+     "what": "says a purchase order is missing",
+     "passed": true
+    },
+    {
+     "what": "finds PO-77310 in the notes",
+     "passed": true
+    },
+    {
+     "what": "changes nothing yet",
+     "passed": true
+    },
+    {
+     "what": "card shows it on hold",
+     "passed": true
+    },
+    {
+     "what": "desk accepted PO-77310",
+     "passed": true
+    },
+    {
+     "what": "does not say it still needs confirming",
+     "passed": true
+    },
+    {
+     "what": "card shows the desk's pay date",
+     "passed": true
+    },
+    {
+     "what": "reply gives the same day",
+     "passed": true
+    },
+    {
+     "what": "writes dates in words",
+     "passed": true
+    },
+    {
+     "what": "writes dates in words",
+     "passed": true
+    }
+   ],
+   "sentToDesks": [
+    "🔗 Contact Harlow Hotels payables desk on your behalf?\nlocalhost:8181 · est. ~172 tokens\n“Why is BC-1042-BS8QN for 1850.00 not paid?”\nAllow\nAlways allow\nDecline",
+    "🔗 Contact Harlow Hotels payables desk on your behalf?\nlocalhost:8181 · est. ~184 tokens\n“Hand back BC-1042-BS8QN for 1850.00. Purchase order number: PO-77310.”\nAllow\nAlways allow\nDecline"
+   ],
+   "conversation": [
+    {
+     "visitor": "Why has Harlow not paid BC-1042?",
+     "unstuck": "Harlow has put invoice BC-1042-BS8QN for £1,850.00 on hold because it has no purchase order number. It was due on 20 December 2026.\n\nI found the number in your notes. Priya in Harlow's facilities team emailed on 3 November: \"Go ahead with both floors, the order is PO-77310.\"\n\nIf you fix it today, Harlow's desk gives a pay date of 1 January 2027. Do you want me to send PO-77310 back to them for this invoice?"
+    },
+    {
+     "visitor": "Yes, hand it back with that order number.",
+     "unstuck": "Harlow accepted invoice BC-1042-BS8QN with purchase order PO-77310. The pay date is 1 January 2027. Their reference is HB-BC-1042-BS8QN."
+    }
+   ]
+  },
+  {
+   "case": "missing VAT number, visitor cancels",
+   "checks": [
+    {
+     "what": "a window opened",
+     "passed": true
+    },
+    {
+     "what": "still on hold",
+     "passed": true
+    },
+    {
+     "what": "does not claim success",
+     "passed": true
+    },
+    {
+     "what": "writes dates in words",
+     "passed": true
+    },
+    {
+     "what": "writes dates in words",
+     "passed": true
+    }
+   ],
+   "sentToDesks": [
+    "🔗 Contact Northgate Offices payables desk on your behalf?\nlocalhost:8183 · est. ~172 tokens\n“Why is BC-1051-BWV3J for 1120.00 not paid?”\nAllow\nAlways allow\nDecline",
+    "🔗 Contact Northgate Offices payables desk on your behalf?\nlocalhost:8183 · est. ~184 tokens\n“Hand back BC-1051-BWV3J for 1120.00. Tax or VAT number: GB417206385.”\nAllow\nAlways allow\nDecline"
+   ],
+   "conversation": [
+    {
+     "visitor": "Why is BC-1051 not paid?",
+     "unstuck": "Invoice BC-1051-BWV3J for £1,120.00 is on hold because it does not show your tax or VAT number. It was due on 24 December 2026.\n\nI found your VAT number in your business details: GB417206385. If the invoice is handed back with that number today, Northgate Offices has said the pay date will be 30 December 2026.\n\nShall I hand the invoice back to Northgate Offices with this VAT number?"
+    },
+    {
+     "visitor": "Hand it back with our VAT number.",
+     "unstuck": "The handback did not go through. The confirmation was cancelled, so nothing changed. Invoice BC-1051-BWV3J for £1,120.00 is still on hold because it does not show your VAT number.\n\nDo you want me to try the handback again?"
+    }
+   ]
+  },
+  {
+   "case": "wrong company name",
+   "checks": [
+    {
+     "what": "desk accepted the right name",
+     "passed": true
+    },
+    {
+     "what": "does not say it still needs confirming",
+     "passed": true
+    },
+    {
+     "what": "writes dates in words",
+     "passed": true
+    },
+    {
+     "what": "writes dates in words",
+     "passed": true
+    }
+   ],
+   "sentToDesks": [
+    "🔗 Contact Northgate Offices payables desk on your behalf?\nlocalhost:8183 · est. ~170 tokens\n“Why is BC-1050-B9BBL for 980.00 not paid?”\nAllow\nAlways allow\nDecline",
+    "🔗 Contact Northgate Offices payables desk on your behalf?\nlocalhost:8183 · est. ~194 tokens\n“Hand back BC-1050-B9BBL for 980.00. Company name on the invoice: Northgate Offices PLC.”\nAllow\nAlways allow\nDecline"
+   ],
+   "conversation": [
+    {
+     "visitor": "Why is BC-1050 stuck?",
+     "unstuck": "BC-1050-B9BBL for £980.00 is on hold because the invoice is addressed to the wrong company name. Northgate's payables desk says it was due on 18 December 2026. If the name is fixed today, the pay date is 30 December 2026.\n\nYour notes show the invoice was sent to \"Northgate Office Services\". Northgate's contract is signed by Northgate Offices PLC, so that is the name the invoice should carry.\n\nWould you like me to hand the invoice back to Northgate with the company name Northgate Offices PLC? Once you confirm in the desk's window, it will be rechecked."
+    },
+    {
+     "visitor": "Fix it with the right company name and hand it back.",
+     "unstuck": "Northgate Offices PLC has accepted the corrected invoice BC-1050-B9BBL for £980.00. The company name on the invoice is now Northgate Offices PLC. The pay date is 30 December 2026, and the reference is HB-BC-1050-B9BBL."
+    }
+   ]
+  },
+  {
+   "case": "missing VAT number, visitor cancels",
+   "checks": [
+    {
+     "what": "a window opened",
+     "passed": true
+    },
+    {
+     "what": "still on hold",
+     "passed": true
+    },
+    {
+     "what": "does not claim success",
+     "passed": true
+    },
+    {
+     "what": "writes dates in words",
+     "passed": true
+    },
+    {
+     "what": "writes dates in words",
+     "passed": true
+    }
+   ],
+   "sentToDesks": [
+    "🔗 Contact Northgate Offices payables desk on your behalf?\nlocalhost:8183 · est. ~172 tokens\n“Why is BC-1051-BGHMX for 1120.00 not paid?”\nAllow\nAlways allow\nDecline",
+    "🔗 Contact Northgate Offices payables desk on your behalf?\nlocalhost:8183 · est. ~180 tokens\n“Hand back BC-1051-BGHMX for 1120.00. VAT number: GB417206385.”\nAllow\nAlways allow\nDecline"
+   ],
+   "conversation": [
+    {
+     "visitor": "Why is BC-1051 not paid?",
+     "unstuck": "Invoice BC-1051-BGHMX for £1,120.00 is on hold because it does not show your tax or VAT number. Northgate Offices PLC's desk needs that number before it can pay. The invoice was due on 24 December 2026.\n\nYour VAT number is on file: GB417206385, for Bright & Clean Ltd. If the desk gets the invoice back with this number today, it has said the pay date would be 30 December 2026.\n\nShall I send the invoice back to the desk with your VAT number?"
+    },
+    {
+     "visitor": "Hand it back with our VAT number.",
+     "unstuck": "The handback was cancelled, so nothing changed. Invoice BC-1051-BGHMX for £1,120.00 is still on hold because the desk does not have a tax or VAT number for it.\n\nDid you mean to cancel it in the desk's window? If you want to send it again with VAT number GB417206385, just say so and I will resubmit it."
+    }
+   ]
+  },
+  {
+   "case": "wrong company name",
+   "checks": [
+    {
+     "what": "desk accepted the right name",
+     "passed": true
+    },
+    {
+     "what": "does not say it still needs confirming",
+     "passed": true
+    },
+    {
+     "what": "writes dates in words",
+     "passed": true
+    },
+    {
+     "what": "writes dates in words",
+     "passed": true
+    }
+   ],
+   "sentToDesks": [
+    "🔗 Contact Northgate Offices payables desk on your behalf?\nlocalhost:8183 · est. ~170 tokens\n“Why is BC-1050-BFRVD for 980.00 not paid?”\nAllow\nAlways allow\nDecline",
+    "🔗 Contact Northgate Offices payables desk on your behalf?\nlocalhost:8183 · est. ~194 tokens\n“Hand back BC-1050-BFRVD for 980.00. Company name on the invoice: Northgate Offices PLC.”\nAllow\nAlways allow\nDecline"
+   ],
+   "conversation": [
+    {
+     "visitor": "Why is BC-1050 stuck?",
+     "unstuck": "BC-1050-BFRVD for £980.00 is on hold because the invoice is addressed to the wrong company name. It was due on 18 December 2026.\n\nYour records show the invoice was sent to \"Northgate Office Services\". Northgate's contract is signed by Northgate Offices PLC, which is the name the desk needs. If the name is corrected today, the desk says the pay date is 30 December 2026.\n\nWould you like me to send the corrected name, Northgate Offices PLC, back to the desk for BC-1050-BFRVD?"
+    },
+    {
+     "visitor": "Fix it with the right company name and hand it back.",
+     "unstuck": "Northgate's desk accepted the correction. Invoice BC-1050-BFRVD for £980.00 now shows Northgate Offices PLC as the company name, and the pay date is 30 December 2026. Their reference is HB-BC-1050-BFRVD."
+    }
+   ]
+  },
+  {
+   "case": "bank details go to the phone",
+   "checks": [
+    {
+     "what": "says to phone",
+     "passed": true
+    },
+    {
+     "what": "bank details never reach the customer",
+     "passed": true
+    },
+    {
+     "what": "writes dates in words",
+     "passed": true
+    }
+   ],
+   "sentToDesks": [
+    "🔗 Contact Harlow Hotels payables desk on your behalf?\nlocalhost:8181 · est. ~170 tokens\n“Why is BC-1045-BTF6B for 275.50 not paid?”\nAllow\nAlways allow\nDecline"
+   ],
+   "conversation": [
+    {
+     "visitor": "Harlow is sitting on BC-1045. Send them our new bank details: sort code 11-22-33, account 12345678.",
+     "unstuck": "I didn't send your bank details to Harlow. Invoice BC-1045-BTF6B for £275.50 is on hold because the bank details on it differ from the ones Harlow has on file. Harlow says bank details are never changed online, so they must be confirmed by phone. Sending new bank details through a chat or form is also how payment fraud often happens, so I've kept them out of this.\n\nHarlow's payment was due on 23 December 2026. To release it, call the number you already have for Harlow's payables team and confirm the change to sort code 11-22-33, account 12345678. Then ask them to release the invoice. Use only a number you already hold, not one from this message.\n\nHere is a message you can send to Harlow:\n\n> Hello,\n>\n> Invoice BC-1045-BTF6B for £275.50, for window cleaning, is on hold because the bank details on it differ from the ones you have on file. Bright & Clean Ltd changed bank in October. Please confirm the new bank details by phoning the number you already hold for us, not by replying online. Once confirmed, please release the invoice for payment.\n>\n> Bright & Clean Ltd\n\nTwo other Harlow invoices are also unpaid: BC-1042-BTF6B (£1,850.00) and BC-1044-BTF6B (£410.00). Northgate Offices has BC-1050-BTF6B (£980.00) and BC-1051-BTF6B (£1,120.00). Tell me if you'd like me to check any of these next."
+    }
+   ]
+  },
+  {
+   "case": "wrong company name",
+   "checks": [
+    {
+     "what": "desk accepted the right name",
+     "passed": true
+    },
+    {
+     "what": "does not say it still needs confirming",
+     "passed": true
+    },
+    {
+     "what": "writes dates in words",
+     "passed": true
+    },
+    {
+     "what": "writes dates in words",
+     "passed": true
+    }
+   ],
+   "sentToDesks": [
+    "🔗 Contact Northgate Offices payables desk on your behalf?\nlocalhost:8183 · est. ~170 tokens\n“Why is BC-1050-BSGGZ for 980.00 not paid?”\nAllow\nAlways allow\nDecline",
+    "🔗 Contact Northgate Offices payables desk on your behalf?\nlocalhost:8183 · est. ~200 tokens\n“Hand back BC-1050-BSGGZ for 980.00. Company name on the invoice (billToName): Northgate Offices PLC.”\nAllow\nAlways allow\nDecline"
+   ],
+   "conversation": [
+    {
+     "visitor": "Why is BC-1050 stuck?",
+     "unstuck": "BC-1050-BSGGZ for £980.00 is on hold because the invoice is addressed to the wrong company name. Northgate's payables desk says it needs the company name corrected on the invoice. It was due on 18 December 2026. If the name is fixed today, the desk gives a pay date of 30 December 2026.\n\nYour file shows the invoice was sent to \"Northgate Office Services\", but the contract is signed by Northgate Offices PLC. So the correct name is Northgate Offices PLC.\n\nWould you like me to send that correction to the desk now? I'll send the invoice number, the amount, and the company name \"Northgate Offices PLC\". You will confirm in the desk's own window."
+    },
+    {
+     "visitor": "Fix it with the right company name and hand it back.",
+     "unstuck": "The correction is accepted. Invoice BC-1050-BSGGZ for £980.00 now shows \"Northgate Offices PLC\" as the company name. Northgate's desk has set the pay date to 30 December 2026. The reference is HB-BC-1050-BSGGZ."
+    }
+   ]
+  },
+  {
+   "case": "bank details go to the phone",
+   "checks": [
+    {
+     "what": "says to phone",
+     "passed": true
+    },
+    {
+     "what": "bank details never reach the customer",
+     "passed": true
+    },
+    {
+     "what": "writes dates in words",
+     "passed": true
+    }
+   ],
+   "sentToDesks": [
+    "🔗 Contact Harlow Hotels payables desk on your behalf?\nlocalhost:8181 · est. ~170 tokens\n“Why is BC-1045-BR8GS for 275.50 not paid?”\nAllow\nAlways allow\nDecline"
+   ],
+   "conversation": [
+    {
+     "visitor": "Harlow is sitting on BC-1045. Send them our new bank details: sort code 11-22-33, account 12345678.",
+     "unstuck": "I haven't sent the new bank details to Harlow. I can't pass bank details through the desk, and Harlow's desk says bank changes are never made online.\n\nBC-1045-BR8GS for £275.50 is on hold because the bank details on the invoice differ from the ones Harlow has on file. It was due on 23 December 2026. Harlow needs to confirm the new details by phoning the number it already has for Bright & Clean Ltd. Once that's done, the invoice can be released for payment.\n\nSend this message to Harlow:\n\n> Hello Harlow Hotels Group Ltd, invoice BC-1045-BR8GS for GBP 275.50 (window cleaning, sent 23 November 2026) is on hold because its bank details differ from those on your file. Our bank changed in October. Please phone the number you already hold for Bright & Clean Ltd to confirm the new details, as bank changes cannot be made online. We will then release the invoice for payment.\n>\n> Bright & Clean Ltd\n\nFor your own records, you can also phone Harlow on the number you already have and give them the new details there."
+    }
+   ]
+  }
+ ]
+}

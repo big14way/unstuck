@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { answer } from "../kit/api.mjs";
+import { answer, fromOwnPage } from "../kit/api.mjs";
 import { checkSettings } from "../kit/build-desk.mjs";
 import { next } from "../sites/unstuck/guided.js";
 import { Ledger, listen } from "../sites/unstuck/ledger.js";
@@ -74,4 +74,12 @@ test("the example run copies its facts from what the tools returned", () => {
   assert.deepEqual(next([user(back), held], desk).args, { invoiceNumber: "BC-1042-B7QXK", amount: "1850.00", field: "purchaseOrder", value: "PO-9" });
   assert.match(next([user(back), held, tool(JSON.stringify({ ok: false, reason: "Not that one." }))], desk).text, /Not accepted. Not that one/);
   assert.match(next([user("Why is BC-1042 late?"), tool(list), tool("The user declined")], mine).text, /nothing changed/);
+});
+
+test("a correction is taken only from the desk's own page", async () => {
+  const desk = { check: async () => ({ found: true }), handBack: async () => ({ ok: true }) };
+  assert.equal((await answer(desk, "hand-back", "{}", fromOwnPage("https://unlisted.example", "desk.example"))).status, 403);
+  assert.equal((await answer(desk, "hand-back", "{}", fromOwnPage(undefined, "desk.example"))).status, 403);
+  assert.equal((await answer(desk, "hand-back", "{}", fromOwnPage("https://desk.example", "desk.example"))).body.ok, true);
+  assert.equal((await answer(desk, "check", "{}", false)).body.found, true);
 });
