@@ -1,0 +1,122 @@
+import assert from "node:assert/strict";
+import { test } from "node:test";
+import { Desk } from "../kit/desk.mjs";
+import { readInvoices, readOrders } from "../kit/import-csv.mjs";
+import { MemoryStore } from "../kit/store.mjs";
+import { fromMinor, toMinor } from "../kit/money.mjs";
+import { isDate, nextWeekday } from "../kit/dates.mjs";
+import { HOLDS } from "../kit/holds.mjs";
+
+const HEAD = "invoice_number,supplier,amount,currency,received_on,terms_days,hold,approved_on,paid_on\n";
+const CSV = HEAD + `INV-1,"Bright, Clean Ltd","1,850.00",GBP,2026-11-20,30,missing_po,,
+INV-2,"Bright, Clean Ltd",620.00,GBP,2026-12-10,30,,2026-12-12,
+INV-3,"Bright, Clean Ltd",75.50,GBP,2026-10-01,30,,,2026-11-06
+INV-4,"Bright, Clean Ltd",900.00,GBP,2026-11-20,30,awaiting_receipt,,
+INV-5,"Bright, Clean Ltd",400.00,GBP,2026-11-20,30,bank_details,,
+INV-6,"Bright, Clean Ltd",300.00,GBP,2026-11-20,30,wrong_bill_to,,
+INV-7,"Bright, Clean Ltd",250.00,GBP,2026-11-20,30,missing_tax_id,,
+INV-8,"Bright, Clean Ltd",2000.00,GBP,2026-11-20,30,wrong_po,,`;
+const ORDERS = `order_number,supplier,remaining
+PO-7731,"Bright, Clean Ltd",2000.00
+PO-9000,Other Supplier,9000.00
+PO-10,"Bright, Clean Ltd",10.00`;
+
+function desk() {
+  const read = readInvoices(CSV);
+  assert.deepEqual(read.errors, []);
+  let now = Date.parse("2026-12-25T09:00:00Z");
+  const d = new Desk({ companyName: "Harlow Test Co", contact: "ap@harlow.example", payDay: "friday", reviewDays: 2 }, new MemoryStore(read.invoices, readOrders(ORDERS).orders), () => now);
+  d.wait = (ms) => { now += ms; };
+  return d;
+}
+const fix = (o = {}) => ({ invoiceNumber: "INV-1", amount: "1850.00", field: "purchaseOrder", value: "PO-7731", requestId: "r1", ...o });
+
+test("a held invoice says what is missing and when it would be paid", async () => {
+  const a = await desk().check({ invoiceNumber: "inv-1", amount: "£1,850" });
+  assert.equal(a.status, "held");
+  assert.equal(a.needs, "purchaseOrder");
+  assert.equal(a.dueOn, "2026-12-20");
+  assert.equal(a.payDateIfFixedToday, "2027-01-01");
+});
+
+test("a wrong amount and an unknown number get the same answer, and the same lock", async () => {
+  const d = desk();
+  for (let i = 0; i < 7; i++) {
+    assert.deepEqual(await d.check({ invoiceNumber: "INV-1", amount: "1.00" }), await d.check({ invoiceNumber: "INV-404", amount: "1.00" }));
+  }
+  assert.match((await d.check({ invoiceNumber: "INV-1", amount: "1850.00" })).reason, /Too many tries/);
+  d.wait(15 * 60 * 1000);
+  assert.equal((await d.check({ invoiceNumber: "INV-1", amount: "1850.00" })).found, true);
+});
+
+test("a right purchase order clears the hold once", async () => {
+  const d = desk();
+  const first = await d.handBack(fix());
+  assert.equal(first.ok, true);
+  assert.equal(first.payDate, "2027-01-01");
+  assert.deepEqual(await d.handBack(fix()), first, "a retry gets the same answer");
+  assert.match((await d.handBack(fix({ requestId: "r2" }))).reason, /not held/);
+  assert.equal(d.store.orders[0].remainingMinor, 15000, "the order is charged once");
+  const now = await d.check({ invoiceNumber: "INV-1", amount: "1850.00" });
+  assert.equal(now.status, "approved");
+  assert.equal(now.payDate, first.payDate);
+});
+
+test("the desk refuses a wrong correction and keeps the hold", async () => {
+  const d = desk();
+  assert.match((await d.handBack(fix({ value: "PO-1" }))).reason, /does not match an open order/);
+  assert.match((await d.handBack(fix({ value: "PO-9000" }))).reason, /does not match an open order/);
+  assert.match((await d.handBack(fix({ value: "PO-10" }))).reason, /enough left/);
+  assert.match((await d.handBack(fix({ value: "<b>" }))).reason, /valid/);
+  assert.match((await d.handBack(fix({ field: "taxId", value: "GB123456789" }))).reason, /not what this invoice/);
+  assert.match((await d.handBack(fix({ field: "constructor" }))).reason, /not what this invoice/);
+  assert.match((await d.handBack(fix({ amount: "1.00" }))).reason, /No invoice matches/);
+  assert.equal((await d.check({ invoiceNumber: "INV-1", amount: "1850.00" })).status, "held");
+});
+
+test("other holds say who has to act, and bank details never change online", async () => {
+  const d = desk();
+  assert.equal((await d.check({ invoiceNumber: "INV-4", amount: "900" })).nextStep, "customer_must_act");
+  const bank = await d.check({ invoiceNumber: "INV-5", amount: "400" });
+  assert.equal(bank.nextStep, "phone_only");
+  assert.equal(bank.needs, undefined);
+  assert.equal((await d.handBack(fix({ invoiceNumber: "INV-5", amount: "400" }))).ok, false);
+});
+
+test("company name and tax number fixes work", async () => {
+  const d = desk();
+  assert.match((await d.handBack(fix({ invoiceNumber: "INV-6", amount: "300", field: "billToName", value: "Harlow Ltd" }))).reason, /addressed to Harlow Test Co/);
+  assert.equal((await d.handBack(fix({ invoiceNumber: "INV-6", amount: "300", field: "billToName", value: "harlow test co" }))).ok, true);
+  assert.equal((await d.handBack(fix({ invoiceNumber: "INV-7", amount: "250", field: "taxId", value: "GB 123456789" }))).ok, true);
+});
+
+test("approved and paid invoices give their dates", async () => {
+  const d = desk();
+  assert.equal((await d.check({ invoiceNumber: "INV-2", amount: "620" })).payDate, "2027-01-15");
+  assert.equal((await d.check({ invoiceNumber: "INV-3", amount: "75.5" })).paidOn, "2026-11-06");
+});
+
+test("answers never carry the supplier's name", async () => {
+  const d = desk();
+  for (const [n, a] of [["INV-1", "1850"], ["INV-2", "620"], ["INV-3", "75.50"], ["INV-4", "900"]]) {
+    assert.doesNotMatch(JSON.stringify(await d.check({ invoiceNumber: n, amount: a })), /Bright/);
+  }
+});
+
+test("a bad spreadsheet is refused line by line", () => {
+  const { invoices, errors } = readInvoices(HEAD + "A1,S,12.345,GBP,2026-02-30,x,late,,\nA2,S,5,GBP,2026-12-01,30,,,\nA3,S,5,GBP,2026-12-01,30,missing_po,,\nA3,S,5,GBP,2026-12-01,30,missing_po,,");
+  assert.equal(invoices.length, 1);
+  assert.equal(errors.length, 3);
+  assert.match(errors[0], /Line 2: .*amount.*received_on.*terms_days.*hold/);
+});
+
+test("money and dates are exact", () => {
+  assert.equal(toMinor("1,850.10"), 185010);
+  assert.equal(toMinor("1.005"), null);
+  assert.equal(toMinor("-5"), null);
+  assert.equal(toMinor("1,85"), null);
+  assert.equal(fromMinor(185005, "GBP"), "GBP 1,850.05");
+  assert.equal(isDate("2026-02-29"), false);
+  assert.equal(nextWeekday("2027-01-01", "friday"), "2027-01-01");
+  for (const h of Object.values(HOLDS)) assert.ok(h.says && ["supplier", "customer", "phone"].includes(h.by));
+});
