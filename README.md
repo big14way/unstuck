@@ -6,7 +6,7 @@
 
 ![An invoice in Unstuck with its pay date set, beside the chat](docs/demo.jpg)
 
-It is for small firms that wait on big customers: a cleaning company, a caterer, a print shop. Their invoice often sits in a queue because one detail is missing, and nobody tells them. Unstuck asks the customer's own payables desk, says why the invoice is held, and hands it back with the missing detail once you confirm it.
+It is for small firms that wait on big customers. Picture a cleaning firm owed £1,850 by a hotel group: the invoice is five days late, and it sits in a queue because the purchase order number is missing. Today the owner emails a payables inbox, phones, or logs in to a different supplier portal for each customer. Unstuck asks the customer's own payables desk, says why the invoice is held, and hands it back with the missing detail once the owner confirms it. They leave with a pay date and a reference.
 
 In the UK, 5,867 large companies reported how many invoices they paid late for a period ending in 2026. One in three paid a quarter or more outside the agreed terms ([recount it](evals/uk-late-share.mjs) from the [government's data](https://check-payment-practices.service.gov.uk/export)).
 
@@ -22,6 +22,15 @@ Type a wrong number in step 3 and Harlow refuses it. Reload the page and the pay
 To use the chat, open **AI Model Settings**, add your own key and ask "Why has Harlow not paid BC-1042?" Your key stays in your browser and goes only to the provider you pick.
 
 The three companies are made up and no money moves. The websites, the requests between them and the rules are real. Each visitor gets a separate copy of the invoices.
+
+## For judges
+
+| Criterion | Where to look |
+|---|---|
+| Technological implementation | Three separate sites ask each other over the challenge's action bridge: a consent card before each request, and a write that only listed sites can start and the visitor confirms in the customer's own window. [Stage 1 check and tests](#checks), [desk rules](kit/desk.mjs) |
+| Design | [The live demo](https://unstuckhq.vercel.app/#try): the whole job works from the invoice cards without an AI key, and the chat does the same job in your own words |
+| Potential impact | A small firm gets a reason and a pay date instead of silence. The payables desk is a tool anyone can use: [put a desk on your site](#put-a-desk-on-your-site) from two spreadsheets |
+| Quality of the idea | The reason an invoice is stuck is on the customer's side, so the customer's website answers. It answers only someone who knows the number and exact amount, and it helps the customer too: fewer calls to its payables team |
 
 ## Three websites that talk to each other
 
@@ -50,6 +59,18 @@ sequenceDiagram
 - **You approve each request.** A card shows what will be sent before it leaves the page. The "What Was Sent" tab keeps the record.
 - **Any agent can ask a desk.** `check_invoice` is open to every site, but it answers only for the right number and exact amount.
 - **Only approved sites can hand back.** A desk lists them by exact address, and the supplier still confirms in the desk's own window.
+
+### How it meets the challenge's requirements
+
+| Requirement | Met by |
+|---|---|
+| Public JSON that describes the agent network | The three network files above, each with an `agent-manifest.json` beside it |
+| A runtime that runs the network in the browser | `/runtime` on each site, the challenge's own, unchanged ([vendor](vendor)) |
+| An interface to use the network | The chat on each site, and the invoice cards on Unstuck |
+| Settings for the model and key | **AI Model Settings** under each chat |
+| The network works with its website | `list_invoices` reads the page, and each desk's answer lands on the invoice's card |
+| It calls, or is called by, other agentic sites | Unstuck calls both desks. Any site can call a desk's `check_invoice` |
+| Made during the submission period | First commit on 25 December 2026 |
 
 ## What decides, and what doesn't
 
