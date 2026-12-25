@@ -1,4 +1,5 @@
 {
+  "demo": true,
   "companyName": "Northgate Offices PLC",
   "shortName": "Northgate Offices",
   "network": "northgate_offices_desk",

@@ -30,7 +30,9 @@ function show({ now, amount, field, value, requestId, caller }, resolve) {
   const send = Object.assign(el("button", "Hand back this invoice"), { type: "submit", id: "send" });
   const cancel = Object.assign(el("button", "Cancel", "quiet"), { type: "button", id: "cancel" });
   form.append(list, label, input, problem, el("p", `If it is accepted today, the pay date is ${day(now.payDateIfFixedToday)}.`, "note"), send, cancel);
-  main.append(el("p", SETTINGS.shortName, "brand"), el("h1", "Check and hand back"), el("p", `${caller} asked us to add this for you. Nothing changes until you press the button.`), form);
+  const brand = el("p", "", "brand");
+  brand.append(el("span", SETTINGS.shortName[0], "initial"), SETTINGS.shortName);
+  main.append(brand, el("h1", "Check and hand back"), el("p", `${caller} asked us to add this for you. Nothing changes until you press the button.`), form);
   document.body.append(main);
   input.focus();
   cancel.onclick = () => resolve({ ok: false, reason: "The supplier cancelled. Nothing changed." });

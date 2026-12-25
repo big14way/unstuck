@@ -10,9 +10,12 @@ try {
   const { boot } = await import("./runtime/index.js");
   ({ engine } = await boot("#agent-app", { originUrl: base, sandboxWorkerUrl: new URL("runtime/sandbox-worker.js", base).href }));
   const needsKey = !engine.mockLLM && !engine.publisherFundedLLM && (!engine.byokKey || engine.byokKey === "demo");
-  status.textContent = needsKey ? "To chat, add your AI provider key in AI model settings below." : "Assistant ready.";
+  status.textContent = needsKey ? "Needs your own AI key." : "Assistant ready.";
   const first = document.querySelector("#ns-msgs .ns-msg.bot");
-  if (first && !needsKey) first.textContent = GREETING;
+  if (first) first.textContent = needsKey ? `${GREETING}\n\nTo chat, open AI Model Settings below and add your own AI key.` : GREETING;
+  // The runtime opens the settings by itself when there is no key. Leave that to the visitor.
+  const keys = document.querySelector("details.keys");
+  if (keys) keys.open = false;
   // Name the consent card for screen readers, and put focus on it when the visitor is in the chat.
   const consent = engine.onConsent;
   engine.onConsent = async (info) => {

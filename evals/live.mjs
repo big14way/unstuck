@@ -61,7 +61,7 @@ async function say(page, text, { confirm = true } = {}) {
   await page.waitForTimeout(300);
   return { reply: await page.locator("#ns-msgs .ns-msg.bot").last().innerText(), windows };
 }
-const card = (page, n) => page.locator(`[data-invoice="${n}"]`).innerText();
+const card = (page, n) => page.locator(`[data-invoice="${n}"]`).innerHTML();
 const status = (page, n) => page.locator(`[data-invoice="${n}"]`).getAttribute("data-status");
 const harlow = (n) => stores.harlow.invoices.get(n), north = (n) => stores.northgate.invoices.get(n);
 

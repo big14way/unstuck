@@ -1,27 +1,135 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-GB">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Unstuck: find out why your invoice is not paid</title>
+<title>Unstuck: find out why a big customer has not paid your invoice</title>
+<meta name="description" content="Unstuck asks your customer's payables desk why an invoice is held, sends back the missing detail and brings you a pay date.">
+<meta name="theme-color" content="#f4f5ef">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assistant.css">
+<link rel="stylesheet" href="unstuck.css">
+<script>document.documentElement.classList.add("js")</script>
+<script type="module" src="motion.js"></script>
 <script type="module" src="page.js"></script>
 </head>
 <body>
-<main>
-<h1>Unstuck</h1>
-<ul id="invoices"></ul>
-<section id="assistant" class="assistant" aria-labelledby="assistant-heading">
-  <h2 id="assistant-heading">Ask Unstuck</h2>
-  <p>Ask why an invoice is late, or ask it to hand one back.</p>
-  <p class="note">Your messages go to the AI provider you choose in the settings below. You confirm anything that cannot be undone before it happens.</p>
-  <p id="assistant-status" role="status">Connecting the assistant… If this message stays, it could not load.</p>
-  <div id="agent-app">
-    <div data-ns-slot="header"></div>
-    <div class="assistant-panels"><div data-ns-slot="chat"></div><div data-ns-slot="agents"></div></div>
-    <div data-ns-slot="settings"></div>
+<a class="skip" href="#try">Skip to the demo</a>
+<header class="nav" id="nav">
+  <a class="logo" href="#top"><b><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M9 8v9a7 7 0 0 0 14 0V8.5M18 13l5-5 5 5" /></svg></b><span>unstuck</span></a>
+  <p class="now" aria-hidden="true"><i></i><span id="now">Sent, no word back</span></p>
+  <nav id="links" aria-label="Main"><a href="#what">What It Does</a><a href="#how">How It Works</a><a href="#desk">For Customers</a><a href="#faq">FAQ</a></nav>
+  <a class="btn dark" href="#try"><span>Try It Now</span><i><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a>
+  <button class="menu" id="menu" aria-expanded="false" aria-controls="links" aria-label="Menu"><i></i></button>
+</header>
+<main id="top">
+<section class="hero" id="hero">
+  <div class="stage">
+    <div class="copy">
+      <p class="pill" data-load><b>Demo</b>For Small Firms With Big Customers</p>
+      <h1><span>Invoice Stuck?</span> <span class="g">Get A Pay Date.</span></h1>
+      <p class="lead" data-load>Unstuck asks your customer’s payables desk why an invoice is on hold, hands it back with what was missing and tells you the day you’ll be paid.</p>
+      <p class="btns" data-load><a class="btn primary" href="#try"><span>Try It Now</span><i><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a><a class="btn light" href="#how"><span>See How It Works</span><i><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a></p>
+    </div>
+    <div class="story" id="story" data-step="0" role="img" aria-label="Example: invoice BC-1042 for £1,850.00 goes from sent, to late, to held for a missing purchase order, to a pay date.">
+      <div class="inv">
+        <div class="row"><b class="logo-sq"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M9 8v9a7 7 0 0 0 14 0V8.5M18 13l5-5 5 5" /></svg></b><div><strong>Bright &amp; Clean Ltd</strong><small>Invoice BC-1042</small></div><span class="state" id="s-state"><i></i><span>Sent</span></span></div>
+        <div class="row meta"><div><small>Billed to</small><span><b>Harlow Hotels</b> · Leeds</span></div><div class="r"><small id="s-dl">Due</small><b id="s-date">20 Dec</b></div></div>
+        <div class="line"><span>Deep clean, first floor</span><b>£1,050.00</b></div>
+        <div class="line"><span>Deep clean, second floor</span><b>£650.00</b></div>
+        <div class="line"><span>Materials</span><b>£150.00</b></div>
+        <div class="row total"><span class="po" id="s-po">PO <b>missing</b></span><div class="r"><small>Total</small><strong>£1,850.00</strong></div></div>
+        <div class="bar"><i></i></div>
+        <div class="row marks"><span>Sent</span><span>Late</span><span>Asked</span><span>Dated</span></div>
+        <div class="foot" id="s-foot">Sent. No word back</div>
+        <div class="stamp"><b>PAY DATE</b><span>1 JAN · £1,850</span></div>
+      </div>
+      <div class="bubble"><p><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M9 8v9a7 7 0 0 0 14 0V8.5M18 13l5-5 5 5" /></svg>Harlow’s desk to Unstuck</p><span>On hold. The invoice has no purchase order number. If it’s fixed today, it’s paid on 1 January.</span></div>
+      <div class="acct"><small>Next payment</small><b id="s-next">No date</b></div>
+    </div>
   </div>
 </section>
+
+<section class="stats wrap" aria-labelledby="stats-h">
+  <p class="mono" id="stats-h" data-in>What large UK companies reported about paying suppliers in 2026</p>
+  <dl>
+    <div data-in><dd data-count="6244">6,244</dd><dt>companies filed a report</dt></div>
+    <div data-in><dd data-count="1" data-pre="" data-suf=" in 3">1 in 3</dd><dt>paid a quarter or more of invoices late</dt></div>
+    <div data-in><dd data-count="15" data-suf="%">15%</dd><dt>paid late at the middle company</dt></div>
+  </dl>
+  <p class="src" data-in>Our count from the <a href="https://check-payment-practices.service.gov.uk/export">UK government’s payment practices data</a>. “Late” means outside the agreed terms.</p>
+</section>
+
+<section class="wrap what" id="what">
+  <div class="head split" data-in><div><p class="eyebrow">What Unstuck Does</p><h2>Find The Snag.<br>Get The Date.</h2></div><p class="lead">Late invoices often sit in a queue over one missing detail that nobody told you about. Unstuck asks, so you don’t have to chase.</p></div>
+  <div class="bento">
+    <article class="card a" data-in><div class="ui"><div class="sheet"><p class="line"><b>BC-1042 · Harlow Hotels</b><span class="chip red">On hold</span></p><p class="line"><span>Reason</span><b>No purchase order number</b></p><p class="line"><span>Who can fix it</span><b>You</b></p><p class="line"><span>In your notes</span><b>PO-77310</b></p><p class="line end"><span>If fixed today</span><b class="big">1 Jan 2027</b><span class="mini">Hand Back</span></p></div></div><h3>A Reason, Not “It’s Being Processed”</h3><p>You get the actual reason, who has to act and the date it would be paid.</p></article>
+    <article class="card b" data-in><div class="ui bars" role="img" aria-label="Of seven hold reasons, the supplier can fix four, the customer must act on two and one needs a phone call.">
+      <span style="--n:4"><i></i><i></i><i></i><i></i><b>You</b></span><span style="--n:2"><i></i><i></i><b>Them</b></span><span style="--n:1"><i></i><b>Phone</b></span></div><h3>Seven Reasons, One Next Step</h3><p>You can fix four of them yourself. For two, the customer has to act. One always needs a phone call.</p></article>
+    <div class="stack"><article class="card small" data-in><span class="sq"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><div><h3>A Private Match</h3><p>The desk answers only if you know the number and the exact amount.</p></div></article><article class="card small" data-in><span class="sq"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v10M8 10l4 4 4-4M5 19h14"/></svg></span><div><h3>You Press The Button</h3><p>Nothing is handed back until you confirm it in the customer’s own window.</p></div></article><article class="card small" data-in><span class="sq"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h3l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v3a3 3 0 0 1-3 3A15 15 0 0 1 3 6a3 3 0 0 1 3-3z"/></svg></span><div><h3>No Bank Details, Ever</h3><p>Account changes happen by phone, on a number you already have.</p></div></article></div>
+    <article class="card c" data-in><div class="ui pay"><p class="url"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V8l8-4 8 4v12M9 20v-6h6v6"/></svg><span>harlow-hotels / payables desk</span><b>Allow</b></p><p class="chips"><span>Number</span><span>Exact amount</span><span>Nothing else</span></p><p class="ok"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Asked with your permission</p></div><h3>It Works Across Two Websites</h3><p>Your assistant talks to your customer’s assistant. You see each request before it’s sent.</p></article>
+  </div>
+</section>
+
+<section class="wrap try" id="try">
+  <div class="head mid" data-in><p class="eyebrow">Live Demo</p><h2>Get One Unstuck Yourself</h2><p class="lead">The businesses are made up. The rest is real: each question goes to a separate website, and the answer comes from there.</p></div>
+  <div id="agent-app">
+    <div class="tabs" role="tablist" aria-label="Demo views">
+      <button role="tab" id="t1" aria-controls="p1" aria-selected="true"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM15 3v4h4M9 12h7M9 16h5"/></svg>Your Invoices</button>
+      <button role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h9"/></svg>What Was Sent</button>
+      <button role="tab" id="t3" aria-controls="p3" aria-selected="false" tabindex="-1"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 9a3 3 0 1 1 4 2.8c-.7.3-1 .8-1 1.7M12 17h.01"/><circle cx="12" cy="12" r="9"/></svg>Hold Reasons</button>
+      <button role="tab" id="t4" aria-controls="p4" aria-selected="false" tabindex="-1"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V8l8-4 8 4v12M9 20v-6h6v6"/></svg>The Customer’s Side</button>
+    </div>
+    <p class="cap" id="cap">Pick an invoice and ask why it’s late.</p>
+    <div class="screen">
+      <div class="pane two" id="p1" role="tabpanel" aria-labelledby="t1">
+        <div class="left"><h3>Bright &amp; Clean Ltd</h3><p class="mono">5 unpaid invoices · no AI key needed here</p><ul id="invoices"></ul></div>
+        <div class="right" id="assistant"><div class="sheet2">
+          <div class="chat-top"><b><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M9 8v9a7 7 0 0 0 14 0V8.5M18 13l5-5 5 5" /></svg></b><div><h3 id="assistant-heading">Ask In Your Own Words</h3><p id="assistant-status" role="status">Connecting the assistant…</p></div></div>
+          <div data-ns-slot="header"></div>
+          <div data-ns-slot="chat"></div>
+          <details class="keys"><summary>AI Model Settings</summary><p class="note">The chat uses your own AI key. It stays in this browser and goes only to the provider you pick, along with your messages and the invoices on this page.</p><div data-ns-slot="settings"></div></details>
+        </div></div>
+      </div>
+      <div class="pane" id="p2" role="tabpanel" aria-labelledby="t2" hidden><h3>Everything That Left This Page</h3><p class="mono">Requests to customers’ sites in this visit</p><ol id="log"><li class="empty">Nothing yet. Ask a desk about an invoice and it will show up here.</li></ol><div class="agents" data-ns-slot="agents"></div></div>
+      <div class="pane" id="p3" role="tabpanel" aria-labelledby="t3" hidden><h3>Why Invoices Get Held</h3><div class="scroll"><table><thead><tr><th>Reason</th><th>Who acts</th><th>What Unstuck does</th></tr></thead><tbody id="reasons"></tbody></table></div></div>
+      <div class="pane" id="p4" role="tabpanel" aria-labelledby="t4" hidden><h3>What Your Customer Runs</h3><p class="mono">A small site, made from a settings file and two spreadsheets</p><div class="sides"><div><h4>Kept Private</h4><p>The invoice list and the order list stay on the customer’s server. They’re never published.</p></div><div><h4>Answered</h4><p>One invoice at a time, to someone who has the number and the exact amount. Five wrong tries lock that number for 15 minutes.</p></div><div><h4>Decided By Rules</h4><p>Plain code picks the reason, checks the fix and works out the pay date. No AI model decides about money.</p></div></div><ul class="desks" id="desks"></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="how" id="how"><div class="wrap">
+  <div class="head mid" data-in><p class="eyebrow">How It Works</p><h2>From Late To Dated In Three Steps</h2><p class="lead">No account and no portal password. You need the invoice and a customer with a desk.</p></div>
+  <ol class="steps"><i class="track"></i><li data-in><span class="ring"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/></svg></span><p class="eyebrow">Step 01</p><h3>Pick A Late Invoice</h3><p>The number and exact amount are all the desk needs.</p><span class="chip">you choose</span></li><li data-in><span class="ring"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H10l-5 4v-4H4z"/></svg></span><p class="eyebrow">Step 02</p><h3>Ask The Desk Why</h3><p>The answer says what’s wrong and who can fix it.</p><span class="chip">you allow it</span></li><li data-in><span class="ring"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4M9 15l2 2 4-4"/></svg></span><p class="eyebrow">Step 03</p><h3>Hand It Back Fixed</h3><p>Confirm the detail in their window and get a pay date.</p><span class="chip">you confirm it</span></li></ol>
+</div></section>
+
+<section class="wrap plans" id="desk">
+  <div class="head mid" data-in><p class="eyebrow">For Customers</p><h2>Put A Desk On Your Own Site</h2><p class="lead">Suppliers stop calling your payables team to ask where the money is. The code is free and open.</p></div>
+  <div class="grid3">
+    <article class="plan " data-in><div class="top"><h3>Supplier</h3></div><p class="sub">For the firm waiting to be paid</p><p class="price">£0<small></small></p><p class="mono">Use it in the browser</p><a class="btn light" href="#try"><span>Try It Now</span><i><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a><ul><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Ask any customer with a desk</li><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Fix four kinds of hold</li><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>See everything that was sent</li><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Bring your own AI key for chat</li></ul></article>
+    <article class="plan hot" data-in><div class="top"><h3>Payables Desk</h3><span class=tag>Start here</span></div><p class="sub">For the company that pays</p><p class="price">£0<small></small></p><p class="mono">Host it on your own site</p><a class="btn lime" href="https://github.com/big14way/unstuck#put-a-desk-on-your-site"><span>Get The Kit</span><i><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a><ul><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>One settings file</li><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Two spreadsheets you already export</li><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Your own pay days and rules</li><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Private match with a guess limit</li><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>You choose who can hand back</li></ul></article>
+    <article class="plan " data-in><div class="top"><h3>Builder</h3></div><p class="sub">For people making agents</p><p class="price">£0<small></small></p><p class="mono">MIT licence</p><a class="btn light" href="https://github.com/big14way/unstuck"><span>Read The Code</span><i><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a><ul><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Any agent site can ask a desk</li><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Corrections need your approval</li><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Tests with a real AI model</li><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Same rules with or without AI</li></ul></article>
+  </div>
+</section>
+
+<section class="wrap faq" id="faq">
+  <div data-in><p class="eyebrow">FAQ</p><h2>Fair Questions</h2><p>What people ask before they let a website talk to a customer about money.</p><a class="btn light" href="#try"><span>Try It Now</span><i><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a></div>
+  <div class="qs">
+    <details data-in><summary>Is This A Real Company?<i></i></summary><p>The code is real and running. Bright &amp; Clean, Harlow Hotels and Northgate Offices are made up for the demo, and no money moves.</p></details>
+    <details data-in><summary>What Does My Customer See?<i></i></summary><p>The invoice number and the amount. If you hand an invoice back, they also see the one detail you confirm.</p></details>
+    <details data-in><summary>Can Someone Else Look Up My Invoice?<i></i></summary><p>Only if they know its number and its exact amount. A wrong amount gets the same answer as an invoice that doesn’t exist.</p></details>
+    <details data-in><summary>Can The AI Get A Date Wrong?<i></i></summary><p>The date on each invoice comes straight from the customer’s site, and no AI touches it. In the chat, check what the AI says against the card.</p></details>
+    <details data-in><summary>Do I Need An AI Key?<i></i></summary><p>Not for the invoice cards. You need one only for the chat.</p></details>
+    <details data-in><summary>What If My Customer Has No Desk?<i></i></summary><p>Then Unstuck can’t ask them yet. The customer has to put a desk on its site first, and the kit is free.</p></details>
+  </div>
+</section>
+
+<section class="wrap"><div class="cta" data-in><div><p class="eyebrow">Ready When You Are</p><h2>Stop Chasing. Start Asking.</h2><p>Pick the late invoice and find out what’s holding it.</p><p class="btns"><a class="btn lime" href="#try"><span>Try It Now</span><i><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a><span class="mono">No sign-up</span></p></div>
+  <svg class="art" viewBox="0 0 400 400" aria-hidden="true"><path d="M70 40v170a110 110 0 0 0 220 0V70M200 160l90-90 90 90"/></svg></div></section>
 </main>
+<footer><div class="wrap"><div class="cols"><div><a class="logo" href="#top"><b><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M9 8v9a7 7 0 0 0 14 0V8.5M18 13l5-5 5 5" /></svg></b><span>unstuck</span></a><p>For Small Firms With Big Customers.</p><p class="calm"><i></i>Made-up firms, working code</p></div>
+<div><p class="eyebrow">Product</p><a href="#what">What It Does</a><a href="#how">How It Works</a><a href="#try">Live Demo</a></div><div><p class="eyebrow">Build</p><a href="#desk">For Customers</a><a href="https://github.com/big14way/unstuck">Source Code</a><a href="agent-manifest.json">Agent Manifest</a></div></div>
+<p class="word" aria-hidden="true"><span>u</span><span>n</span><span>s</span><span>t</span><span>u</span><span>c</span><span>k</span></p><p class="legal">Built by Godswill Idolor. MIT licence.</p></div></footer>
 </body>
 </html>

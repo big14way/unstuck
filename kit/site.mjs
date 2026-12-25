@@ -15,7 +15,7 @@ export const chat = (name, does) => `<section id="assistant" class="assistant" a
   <div id="agent-app">
     <div data-ns-slot="header"></div>
     <div class="assistant-panels"><div data-ns-slot="chat"></div><div data-ns-slot="agents"></div></div>
-    <div data-ns-slot="settings"></div>
+    <details class="keys"><summary>AI Model Settings</summary><div data-ns-slot="settings"></div></details>
   </div>
 </section>`;
 
@@ -30,7 +30,6 @@ export const page = ({ title, css, body, name, does }) => `<!doctype html>
 <script type="module" src="site.js"></script>
 </head>
 <body>
-<main>
 ${body}
 ${chat(name, does)}
 </main>
@@ -41,6 +40,7 @@ ${chat(name, does)}
 /** Write the network files, copy the runtime, then let the event's own builder check everything. */
 export async function finishSite(out, name, net, man, greeting) {
   await cp(path.join(ROOT, "vendor/runtime"), path.join(out, "runtime"), { recursive: true });
+  await cp(path.join(ROOT, "kit/fonts"), path.join(out, "fonts"), { recursive: true });
   for (const f of ["site.js", "assistant.css"]) await cp(path.join(ROOT, "kit/template", f), path.join(out, f));
   await writeFile(path.join(out, "greeting.js"), `export const GREETING = ${JSON.stringify(greeting)};\n`);
   const hocon = path.join(out, `${name}.hocon`);

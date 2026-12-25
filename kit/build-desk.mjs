@@ -49,7 +49,13 @@ ${RESULT_RULES}`,
   const man = manifest({ brand: `${shortName} payables desk`, network: settings.network, frontMan: "payables_desk", description, samples, agentTools: ["check_invoice", ...(callers.length ? ["hand_back_invoice"] : [])], color: "#1f5c46" });
   await writeFile(path.join(out, "index.html"), page({
     title: `Supplier payables desk · ${companyName}`, css: "desk.css",
-    body: `<p class="brand">${esc(companyName)}</p>\n<h1>Waiting on an invoice?</h1>\n<p>Ask with your invoice number and its exact amount. We say why it is held, what would fix it and when it will be paid. A wrong amount and an unknown number get the same answer.</p>\n<p class="note">${esc(companyName)} is a made-up company for the Unstuck demo.</p>`,
+    body: `<header class="bar"><span class="initial" aria-hidden="true">${esc(shortName[0])}</span>${esc(shortName)}<small>Supplier payables desk</small></header>
+<main class="desk">
+<div><p class="eyebrow">For Our Suppliers</p>
+<h1>Waiting On An Invoice?</h1>
+<p class="lead">Ask with your invoice number and its exact amount. We’ll say why it’s held, what would fix it and when it will be paid.</p>${settings.demo ? `
+<p class="note">${esc(companyName)} is a made-up company for the Unstuck demo.</p>` : ""}</div>
+<div class="need"><h2>Before You Ask</h2><ol><li>You need<b>Invoice number and exact amount</b></li><li>We pay on<b>${settings.payDay[0].toUpperCase()}${settings.payDay.slice(1)}s</b></li><li>A person can help at<b>${esc(contact)}</b></li></ol><p class="note">We never take bank details here. A wrong amount and an unknown number get the same answer.</p></div>`,
     name: `${shortName} payables desk`, does: "Ask about one invoice at a time.",
   }));
   await finishSite(out, settings.network, net, man, "I can say why an invoice is not paid. Give me its number and exact amount.");

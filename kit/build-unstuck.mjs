@@ -1,6 +1,6 @@
 // Builds the Unstuck site.
 //   node kit/build-unstuck.mjs --desk harlow_hotels_desk=http://localhost:8181 --desk ... [--out dist/unstuck]
-import { cp, rm } from "node:fs/promises";
+import { cp, rm, writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { RESULT_RULES, manifest, network } from "./network.mjs";
 import { finishSite } from "./site.mjs";
@@ -11,6 +11,8 @@ export async function buildUnstuck(desks, out) {
   await rm(out, { recursive: true, force: true });
   await cp(fileURLToPath(new URL("../sites/unstuck", import.meta.url)), out, { recursive: true });
   const links = Object.entries(desks).map(([name, origin]) => [`${origin}/${name}`, LABELS[name] || name]);
+  const about = Object.fromEntries(Object.entries(desks).map(([name, origin]) => [name, { origin, label: LABELS[name] || name, short: (LABELS[name] || name).replace(" payables desk", "") }]));
+  await writeFile(`${out}/desks.js`, `export const DESKS = ${JSON.stringify(about, null, 2)};\n`);
   const samples = ["Why has Harlow not paid BC-1042?", "Hand BC-1042 back with the purchase order in my notes.", "Check every invoice Northgate has not paid."];
   const description = "Find out why a big customer has not paid your invoice, fix what is missing and get a pay date.";
   const net = network({

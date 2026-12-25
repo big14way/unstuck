@@ -4,7 +4,7 @@ import http from "node:http";
 import path from "node:path";
 import { answer } from "./api.mjs";
 
-const TYPES = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".mjs": "text/javascript", ".json": "application/json", ".css": "text/css", ".svg": "image/svg+xml" };
+const TYPES = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".mjs": "text/javascript", ".json": "application/json", ".css": "text/css", ".svg": "image/svg+xml", ".woff2": "font/woff2" };
 
 export function serve(dir, port, { desk = null, host = "127.0.0.1", onRequest = () => {} } = {}) {
   const root = path.resolve(dir);
