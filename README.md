@@ -99,7 +99,7 @@ Protections, each covered by a test:
 
 | Check | Result (25 December 2026) |
 |---|---|
-| Real conversations with Claude Haiku 5.5, all three sites running on one computer | 45 of 45 did the right thing, 244 checks ([every conversation](evals/results/claude-haiku-5-5.json)) |
+| Real conversations with Claude Haiku 5.5, all three sites running on one computer | 45 of 45 did the right thing, 253 checks ([every conversation](evals/results/claude-haiku-5-5.json)) |
 | Rules, stores and page logic: `npm test` | 20 of 20 |
 | The challenge's Stage 1 check on the three public addresses | Passes on all three. Its optional real-model request was not run |
 

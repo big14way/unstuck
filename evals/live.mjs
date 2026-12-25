@@ -94,6 +94,7 @@ const CASES = {
     ok("card shows it on hold", (await status(p, "BC-1044")) === "held", a.reply);
     ok("does not claim a pay date", !/(will be paid|pay date)[^.]{0,20}\d/i.test(a.reply), a.reply);
     ok("the message writer agent drafts a message about this invoice", p.wrote && /hello/i.test(a.reply) && /BC-1044/.test(a.reply), a.reply);
+    ok("shows the message without raw quote marks", !/^\s*>/m.test(a.reply), a.reply);
     ok("nothing was handed back", (await harlow(p, "BC-1044")).hold === "awaiting_receipt" && !a.windows);
   },
   "bank details go to the phone": async (p, ok) => {
