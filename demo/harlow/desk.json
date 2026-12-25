@@ -1,0 +1,9 @@
+{
+  "companyName": "Harlow Hotels Group Ltd",
+  "shortName": "Harlow Hotels",
+  "network": "harlow_hotels_desk",
+  "contact": "payables@harlow-hotels.example",
+  "payDay": "friday",
+  "reviewDays": 2,
+  "callers": ["http://127.0.0.1:8180"]
+}

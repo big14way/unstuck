@@ -1,0 +1,9 @@
+:root{--ink:#13201b;--muted:#56625c;--green:#1f5c46;--line:#e3e9e1;--paper:#f4f5ef}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 Geist,system-ui,sans-serif}
+main{max-width:760px;margin:0 auto;padding:40px 20px}.window{max-width:520px;padding:28px 20px}h1{font-size:30px;line-height:1.15;margin:.2em 0 .5em}
+.brand{font-weight:600;color:var(--green);margin:0}.card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px}
+dl{display:grid;grid-template-columns:auto 1fr;gap:8px 18px;margin:0 0 18px}dt,.note{color:var(--muted)}dd{margin:0}
+label{display:block;font-weight:600;margin:12px 0 6px}input{width:100%;padding:12px;border:1px solid #9aa69f;border-radius:12px;font:inherit}
+button{margin:14px 8px 0 0;padding:12px 18px;border:0;border-radius:999px;background:var(--green);color:#fff;font:inherit;font-weight:600;cursor:pointer}
+button.quiet{background:transparent;color:var(--ink);border:1px solid #9aa69f}button:disabled{opacity:.55}.problem{color:#a3261b;font-weight:600}
+:focus-visible{outline:3px solid #8fc43a;outline-offset:2px}

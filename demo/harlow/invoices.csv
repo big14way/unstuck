@@ -1,0 +1,6 @@
+invoice_number,supplier,amount,currency,received_on,terms_days,hold,approved_on,paid_on
+BC-1042,"Bright & Clean Ltd","1,850.00",GBP,2026-11-20,30,missing_po,,
+BC-1043,"Bright & Clean Ltd",620.00,GBP,2026-12-10,30,,2026-12-14,
+BC-1038,"Bright & Clean Ltd",940.00,GBP,2026-10-02,30,,,2026-11-06
+BC-1044,"Bright & Clean Ltd",410.00,GBP,2026-11-24,30,awaiting_receipt,,
+BC-1045,"Bright & Clean Ltd",275.50,GBP,2026-11-27,30,bank_details,,

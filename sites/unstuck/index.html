@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unstuck: find out why your invoice is not paid</title>
+<link rel="stylesheet" href="assistant.css">
+<script type="module" src="page.js"></script>
+</head>
+<body>
+<main>
+<h1>Unstuck</h1>
+<ul id="invoices"></ul>
+<section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+  <h2 id="assistant-heading">Ask Unstuck</h2>
+  <p>Ask why an invoice is late, or ask it to hand one back.</p>
+  <p class="note">Your messages go to the AI provider you choose in the settings below. You confirm anything that cannot be undone before it happens.</p>
+  <p id="assistant-status" role="status">Connecting the assistant… If this message stays, it could not load.</p>
+  <div id="agent-app">
+    <div data-ns-slot="header"></div>
+    <div class="assistant-panels"><div data-ns-slot="chat"></div><div data-ns-slot="agents"></div></div>
+    <div data-ns-slot="settings"></div>
+  </div>
+</section>
+</main>
+</body>
+</html>

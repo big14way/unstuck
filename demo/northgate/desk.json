@@ -1,0 +1,9 @@
+{
+  "companyName": "Northgate Offices PLC",
+  "shortName": "Northgate Offices",
+  "network": "northgate_offices_desk",
+  "contact": "ap@northgate-offices.example",
+  "payDay": "wednesday",
+  "reviewDays": 3,
+  "callers": ["http://127.0.0.1:8180"]
+}
