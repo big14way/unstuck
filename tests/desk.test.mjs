@@ -1,5 +1,9 @@
 import assert from "node:assert/strict";
+import { mkdtemp } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import path from "node:path";
 import { test } from "node:test";
+import { FileStore } from "../kit/file-store.mjs";
 import { Desk } from "../kit/desk.mjs";
 import { readInvoices, readOrders } from "../kit/import-csv.mjs";
 import { MemoryStore } from "../kit/store.mjs";
@@ -140,4 +144,20 @@ test("each visitor's copy is separate, recent and remembers its own corrections"
   assert.match((await d.handBack(fix())).reason, /shared/);
   assert.equal(isCurrent(a, now), true);
   assert.equal(isCurrent(a, now + 8 * 86400000), false);
+});
+
+test("a desk that runs from files remembers a correction after a restart", async () => {
+  const file = path.join(await mkdtemp(path.join(tmpdir(), "desk-")), "corrections.json");
+  const settings = { companyName: "Harlow Test Co", contact: "a@b.example", payDay: "friday", reviewDays: 2 };
+  const start = async (csv = CSV) => new Desk(settings, await FileStore.open(file, readInvoices(csv).invoices, readOrders(ORDERS).orders), () => Date.parse("2026-12-25T09:00:00Z"));
+  const first = await start();
+  const [a, b] = await Promise.all([first.handBack(fix()), first.handBack(fix())]);
+  assert.equal(a.ok, true);
+  assert.deepEqual(a, b);
+  const again = await start();
+  assert.equal((await again.check(fix())).payDate, a.payDate);
+  assert.deepEqual(await again.handBack(fix()), a);
+  assert.equal(again.store.orders[0].remainingMinor, 15000);
+  const paid = await start(CSV.replace("30,missing_po,,", "30,,,2027-01-01"));
+  assert.equal((await paid.check(fix())).status, "paid", "a newer export wins");
 });
