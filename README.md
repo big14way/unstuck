@@ -2,7 +2,7 @@
 
 **Unstuck finds out why a big customer hasn't paid your invoice, fixes what's missing and gets you a pay date.**
 
-**[Try it: unstuckhq.vercel.app](https://unstuckhq.vercel.app)** · **[Watch the demo video (1:27)](https://youtu.be/IvtoBVsgoL4)** · no sign-up, and no AI key for the invoice cards
+**[Try it: unstuckhq.vercel.app](https://unstuckhq.vercel.app)** · **[Watch the demo video (1:27)](https://youtu.be/J9V0f1UIQ0k)** · no sign-up, and no AI key for the invoice cards
 
 ![An invoice in Unstuck with its pay date set, beside the chat](docs/demo.jpg)
 
