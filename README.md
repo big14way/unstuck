@@ -98,7 +98,7 @@ Protections, each covered by a test:
 
 | Check | Result (25 December 2026) |
 |---|---|
-| Real conversations with Claude Haiku 5.5, all three sites running on one computer | 45 of 45 did the right thing (145 checks) |
+| Real conversations with Claude Haiku 5.5, all three sites running on one computer | 45 of 45 did the right thing (163 checks) |
 | Rules, stores and page logic: `npm test` | 19 of 19 |
 | The challenge's Stage 1 check on the three public addresses | Passes on all three. Its optional real-model request was not run |
 

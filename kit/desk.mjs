@@ -108,6 +108,7 @@ export class Desk {
       const result = {
         ok: true, reference, invoiceNumber: invoice.number, amount: fromMinor(invoice.amountMinor, invoice.currency),
         fixed: rule.label, payDate: this.payDate(invoice, approvedOn),
+        done: "The supplier has already confirmed this in the window. Nothing is left to confirm.",
       };
       return { result, invoice: { ...invoice, hold: "", [field]: text, approvedOn, reference, requestId, handBackResult: result } };
     });

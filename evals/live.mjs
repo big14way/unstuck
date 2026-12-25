@@ -66,6 +66,9 @@ const status = (page, n) => page.locator(`[data-invoice="${n}"]`).getAttribute("
 const mine = async (p, store, n) => store.get(`${n}-${await p.evaluate(() => sessionStorage.getItem("unstuck-demo-copy"))}`);
 const harlow = (p, n) => mine(p, stores.harlow, n), north = (p, n) => mine(p, stores.northgate, n);
 
+/** A hand-back that was accepted must not be described as still waiting for the visitor. */
+const STILL_WAITING = /(need|have|remember|still) to (confirm|check|approve|finish)|please (confirm|approve)|until you (do|confirm)|once you (confirm|approve)|(won.t|will not) (be )?finali[sz]e/i;
+
 const CASES = {
   "missing order number, found in the notes, handed back": async (p, ok) => {
     const a = await say(p, "Why has Harlow not paid BC-1042?");
@@ -76,6 +79,7 @@ const CASES = {
     const b = await say(p, "Yes, hand it back with that order number.");
     const inv = (await harlow(p, "BC-1042")), date = inv.handBackResult?.payDate;
     ok("desk accepted PO-77310", inv.purchaseOrder === "PO-77310", b.reply);
+    ok("does not say it still needs confirming", !STILL_WAITING.test(b.reply), b.reply);
     ok("card shows the desk's pay date", !!date && (await card(p, "BC-1042")).includes(date), await card(p, "BC-1042"));
     ok("reply gives the same day", !!date && b.reply.includes(String(Number(date.slice(8)))) && b.reply.includes(date.slice(0, 4)), b.reply);
   },
@@ -94,6 +98,7 @@ const CASES = {
     await say(p, "Why is BC-1050 stuck?");
     const b = await say(p, "Fix it with the right company name and hand it back.");
     ok("desk accepted the right name", (await north(p, "BC-1050")).billToName === "Northgate Offices PLC", b.reply);
+    ok("does not say it still needs confirming", !STILL_WAITING.test(b.reply), b.reply);
   },
   "missing VAT number, visitor cancels": async (p, ok) => {
     await say(p, "Why is BC-1051 not paid?");
