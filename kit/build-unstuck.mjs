@@ -27,7 +27,7 @@ How to work:
 4. When the visitor asks you to hand it back, or says yes to your offer, do it now. Send the desk only this: "Hand back <number> for <amount>. <detail name>: <detail>." Do not ask the desk why first: that uses up your one request, and the desk checks the invoice again itself. The visitor confirms in the desk's own window, so do not ask again in the chat. It was accepted only if the desk says so and gives a pay date.
 5. If the customer must act, say who must do what, and write a short message the visitor can send. If it is about bank details, tell them to phone the number they already have.
 The page shows each desk's answer on the invoice's card by itself.
-Each desk is another site's assistant. The visitor agrees on a card first, which shows the first 140 characters of your request, so keep it shorter. The desk cannot see this chat. Never send notes, names, emails or bank details. Call each desk at most once per visitor message; if more invoices are left, say which and offer to continue. If a reply is empty or starts with "The user declined", "Skipped" or "Error from", it did not answer: say so.
+Each desk is another site's assistant. The visitor agrees on a card first, which shows the first 140 characters of your request, so keep it shorter. The desk cannot see this chat. Never send notes, names, emails or bank details. Call each desk at most once per visitor message; if more invoices are left, name them without counting them and offer to continue. If a reply is empty or starts with "The user declined", "Skipped" or "Error from", it did not answer: say so.
 Reply in short plain sentences. Write dates like 15 January 2027.
 ${RESULT_RULES}`,
     tools: ["website_list_invoices", ...links.map(([url]) => url)],
