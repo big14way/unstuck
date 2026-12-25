@@ -180,3 +180,21 @@ draw();
 // The cards show even when the assistant cannot load.
 ({ engine } = await import("./site.js"));
 if (engine) listen(engine.actions, ledger, new URL("./", import.meta.url).href);
+
+// Without a key, the chat can still run its real agents once, with a script in place of the model.
+if (engine && !engine.mockLLM && (!engine.byokKey || engine.byokKey === "demo")) {
+  const { runExample } = await import("./guided.js");
+  const box = $("#example"), ask1 = $("#ex-ask"), back = $("#ex-back"), invoice = ledger.invoices[0];
+  box.hidden = false;
+  const go = async (text) => {
+    ask1.disabled = back.disabled = true;
+    try { await runExample(engine, text); } finally {
+      ask1.disabled = back.disabled = false;
+      const fixable = invoice.answer?.nextStep === "you_can_fix";
+      back.hidden = !fixable;
+      ask1.hidden = fixable;
+    }
+  };
+  ask1.addEventListener("click", () => go("Why has Harlow not paid BC-1042?"));
+  back.addEventListener("click", () => go("Hand BC-1042 back with the order number in my notes."));
+}

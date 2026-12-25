@@ -19,7 +19,9 @@ In the UK, 5,867 large companies reported how many invoices they paid late for a
 
 Type a wrong number in step 3 and Harlow refuses it. Reload the page and the pay date is still there when you ask again.
 
-To use the chat, open **AI Model Settings**, add your own key and ask "Why has Harlow not paid BC-1042?" Your key stays in your browser and goes only to the provider you pick.
+**Then watch the agents do the same job, still without a key.** Press **Start Over**, then **Ask Why BC-1042 Is Late** in the chat panel, and **Allow** on the card. Unstuck's agent asks Harlow's agent, which looks the invoice up. Press **Hand It Back** to finish. A fixed script stands in for the AI model here, and the chat says so. The agents, the requests and Harlow's answers are real.
+
+To use a real model, open **AI Model Settings**, add your own key and ask "Why has Harlow not paid BC-1042?" Your key stays in your browser and goes only to the provider you pick.
 
 The three companies are made up and no money moves. The websites, the requests between them and the rules are real. Each visitor gets a separate copy of the invoices.
 
@@ -28,7 +30,7 @@ The three companies are made up and no money moves. The websites, the requests b
 | Criterion | Where to look |
 |---|---|
 | Technological implementation | Three separate sites ask each other over the challenge's action bridge: a consent card before each request, and a write that only listed sites can start and the visitor confirms in the customer's own window. [Stage 1 check and tests](#checks), [desk rules](kit/desk.mjs) |
-| Design | [The live demo](https://unstuckhq.vercel.app/#try): the whole job works from the invoice cards without an AI key, and the chat does the same job in your own words |
+| Design | [The live demo](https://unstuckhq.vercel.app/#try): the whole job works from the invoice cards without an AI key, and one button runs the agents without a key. With a key, the chat does the same job in your own words |
 | Potential impact | A small firm gets a reason and a pay date instead of silence. The payables desk is a tool anyone can use: [put a desk on your site](#put-a-desk-on-your-site) from two spreadsheets |
 | Quality of the idea | The reason an invoice is stuck is on the customer's side, so the customer's website answers. It answers only someone who knows the number and exact amount, and it helps the customer too: fewer calls to its payables team |
 
@@ -97,7 +99,7 @@ Protections, each covered by a test:
 | Check | Result (25 December 2026) |
 |---|---|
 | Real conversations with Claude Haiku 5.5, all three sites running on one computer | 45 of 45 did the right thing (145 checks) |
-| Rules, stores and page logic: `npm test` | 18 of 18 |
+| Rules, stores and page logic: `npm test` | 19 of 19 |
 | The challenge's Stage 1 check on the three public addresses | Passes on all three. Its optional real-model request was not run |
 
 The conversations cover five cases: a missing order number, a wrong company name, a cancelled hand-back, a hold only the customer can clear, and a visitor who pastes bank details. The test looks at what the desk stored and what was sent, and at key facts in the reply. Only this one model has been tested.

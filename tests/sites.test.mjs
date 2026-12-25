@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { answer } from "../kit/api.mjs";
 import { checkSettings } from "../kit/build-desk.mjs";
+import { next } from "../sites/unstuck/guided.js";
 import { Ledger, listen } from "../sites/unstuck/ledger.js";
 
 const settings = { companyName: "Test Ltd", shortName: "Test", network: "test_desk", contact: "a@test.example", payDay: "friday", reviewDays: 2, callers: ["https://unstuck.example"] };
@@ -58,4 +59,19 @@ test("desk settings are checked, and each problem is named", () => {
   for (const [key, value] of [["payDay", "sunday"], ["reviewDays", "2"], ["network", "Bad Name"], ["companyName", ""], ["callers", ["https://unstuck.example/"]], ["callers", ["*"]]]) {
     assert.throws(() => checkSettings({ ...settings, [key]: value }), /desk\.json/, key);
   }
+});
+
+test("the example run copies its facts from what the tools returned", () => {
+  const tools = (...names) => names.map((name) => ({ function: { name } }));
+  const list = JSON.stringify({ status: "succeeded", result: { invoices: [{ number: "BC-1042-B7QXK", amount: "1850.00", desk: "harlow_hotels_desk", notes: "the order is PO-9" }] } });
+  const user = (content) => ({ role: "user", content }), tool = (content) => ({ role: "tool", content });
+  const mine = tools("website_list_invoices", "harlow_desk");
+  assert.equal(next([user("Why is BC-1042 late?")], mine).tool, "website_list_invoices");
+  assert.equal(next([user("Why is BC-1042 late?"), tool(list)], mine).args.request, "Why is BC-1042-B7QXK for 1850.00 not paid?");
+  const back = next([user("Hand BC-1042 back"), tool(list)], mine).args.request;
+  const desk = tools("website_check_invoice", "website_hand_back_invoice"), held = tool(JSON.stringify({ found: true, status: "held", nextStep: "you_can_fix", needs: "purchaseOrder", reason: "No order." }));
+  assert.deepEqual(next([user(back)], desk).args, { invoiceNumber: "BC-1042-B7QXK", amount: "1850.00" });
+  assert.deepEqual(next([user(back), held], desk).args, { invoiceNumber: "BC-1042-B7QXK", amount: "1850.00", field: "purchaseOrder", value: "PO-9" });
+  assert.match(next([user(back), held, tool(JSON.stringify({ ok: false, reason: "Not that one." }))], desk).text, /Not accepted. Not that one/);
+  assert.match(next([user("Why is BC-1042 late?"), tool(list), tool("The user declined")], mine).text, /nothing changed/);
 });
